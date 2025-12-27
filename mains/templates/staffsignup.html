@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIMS - Staff Signup</title>
+  {% load static %}
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    header img {
+      width: 150px;
+      height: auto;
+    }
+
+    .role-box {
+      background-color: #ffffff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 300px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+      font-size: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 6px;
+      margin-bottom: 4px;
+      text-align: left;
+      color: #555;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      margin-bottom: 8px;
+      box-sizing: border-box;
+    }
+
+    input[disabled] {
+      background-color: #f3f3f3;
+      color: #555;
+      border: 1px solid #ccc;
+    }
+
+    #error-message {
+      color: red;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .message {
+      font-size: 13px;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .message.error {
+      color: red;
+    }
+
+    .message.success {
+      color: green;
+    }
+
+    button {
+      background-color: #007bff;
+      border: none;
+      color: white;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .back-button {
+      background-color: #6c757d;
+    }
+
+    .back-button:hover {
+      background-color: #545b62;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="{% static 'logo/logo-kpm.png' %}" alt="KPM Logo">
+  </header>
+
+  <div class="role-box">
+    <h2>Register as {{ role|title }}</h2>
+
+
+    <form method="post" onsubmit="return validatePasswords()">
+      {% csrf_token %}
+
+      <label for="role">Role:</label>
+      <input type="text" value="{{ role|title }}" disabled>
+      <input type="hidden" name="role" value="{{ role }}">
+
+      <label for="email">Email:</label>
+      <input type="email" name="email" required>
+
+      <label for="name">Name:</label>
+      <input type="text" name="name" required>
+
+      <label for="password">Password:</label>
+      <input type="password" name="password" id="password" required>
+
+      <label for="reenterpassword">Re-enter Password:</label>
+      <input type="password" name="reenterpassword" id="reenterpassword" required>
+
+      <p id="error-message"></p>
+
+      <div class="button-container">
+        <button type="button" class="back-button" onclick="window.location.href='{% url 'signup' %}'">Back</button>
+        <button type="submit">Sign Up</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function validatePasswords() {
+      const pass = document.getElementById("password").value;
+      const confirm = document.getElementById("reenterpassword").value;
+      const error = document.getElementById("error-message");
+
+      if (pass !== confirm) {
+        error.textContent = "❌ Passwords do not match!";
+        return false;
+      }
+      error.textContent = "";
+      return true;
+    }
+  </script>
+</body>
+</html>

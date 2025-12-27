@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Staff Dashboard | CIMS</title>
+  {% load static %}
+  <link rel="icon" type="image/png" href="{% static 'logo/favicon.png' %}">
+  <style>
+    /* ====== Global ====== */
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f9;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ====== Header ====== */
+    .header {
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+      position: sticky;
+      top: 0;
+    }
+
+    .header-left img {
+      width: 120px;
+      height: auto;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 280px;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+  .user-info {
+    text-align: right;
+    font-size: 14px;
+    color: #333;
+    min-width: 160px; /* ✅ fixed width so name/id doesn’t shift */
+  }
+
+  .user-info p {
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .user-info form {
+    margin-top: 6px;
+  }
+
+  .logout-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+  }
+
+  .logout-btn:hover {
+    background-color: #c82333;
+  }
+
+  .profile-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #007bff;
+    flex-shrink: 0;
+  }
+
+  /* Layout after header */
+  .layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+
+
+/* Sidebar */
+.sidebar {
+  background: #0084ff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: white;
+  width: 220px;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: width 0.3s ease, padding 0.3s ease;
+  overflow: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.collapsed {
+  width: 60px;
+  padding: 20px 5px;
+  align-items: center;
+}
+
+.sidebar form {
+  width: 100%;
+}
+
+
+.sidebar button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 15px;
+  padding: 10px 12px;
+  text-align: left;
+  width: 100%;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, padding 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+/* Keep icon and text perfectly aligned vertically */
+.sidebar button img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  flex-shrink: 0;
+  margin-top: 1px; /* subtle tweak for perfect optical alignment */
+  transition: transform 0.2s;
+}
+
+.sidebar button:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.15);
+}
+
+.sidebar button:hover img {
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(1.15) invert(1) drop-shadow(0 0 6px rgba(255,255,255,0.7));
+}
+
+
+/* When collapsed, center only the icon */
+.sidebar.collapsed button {
+  justify-content: center;
+  padding: 10px;
+}
+
+.sidebar.collapsed button span {
+  display: none;
+}
+
+.sidebar.collapsed button img {
+  margin: 0;
+}
+
+
+.hamburger {
+  font-size: 20px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 15px;
+  align-self: flex-end;
+}
+
+    /* ====== Main Content ====== */
+    .main-content {
+      flex: 1;
+      margin-left: 220px;
+      padding: 40px 20px;
+      background-color: #f4f6f9;
+      transition: margin-left 0.3s ease;
+    }
+
+    .sidebar.collapsed ~ .main-content {
+      margin-left: 60px;
+    }
+
+    h2 {
+      color: #007bff;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .card {
+      background: #ffffff;
+      backdrop-filter: blur(8px);
+      padding: 25px 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 800px;
+      margin: auto;
+    }
+
+    /* ====== Table ====== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background-color: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #e9f2ff;
+    }
+
+    /* Buttons inside content */
+    .main-content button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 15px;
+      margin: 8px 0;
+      transition: background-color 0.2s;
+    }
+
+    .main-content button:hover {
+      background-color: #0056b3;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header class="header">
+    <div class="header-left">
+      <img src="{% static 'logo/logo-kpm.png' %}" alt="CIMS Logo">
+    </div>
+    <div class="header-right">
+      <div class="user-info">
+        <p><strong>{{ staff_name }}</strong></p>
+        <p>{{ staff_email }}</p>
+        <form action="{% url 'stafflogout' %}" method="POST">
+          {% csrf_token %}
+          <button type="submit" class="logout-btn">Logout</button>
+        </form>
+      </div>
+      <div class="profile-icon">{{ staff_name|first|upper }}</div>
+    </div>
+  </header>
+
+  <!-- ====== Layout ====== -->
+  <div class="layout">
+    <!-- ====== Sidebar ====== -->
+    <nav class="sidebar" id="sidebar">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+
+      <form action="{% url 'manageinventoryequipment' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">
+          <img src="{% static 'images/staff_manageinventory_icon.png' %}" alt="Manage Inventory Equipment">
+          <span>Manage Inventory  <br>Equipment</span>
+        </button>
+      </form>      
+
+      <form action="{% url 'viewinventorycomplaint' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">
+          <img src="{% static 'images/staff_viewinventory_icon.png' %}" alt="View Inventory Complaint">
+          <span>View Inventory <br> Complaint</span>
+        </button>
+      </form> 
+
+      <form action="{% url 'updatecomplaintreport' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">
+          <img src="{% static 'images/staff_updatecomplaint_icon.png' %}" alt="Update Complaint Report">
+          <span>Update Complaint <br> Report</span>
+        </button>
+      </form> 
+
+
+      <form action="{% url 'managesupplierdetail' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">
+          <img src="{% static 'images/staff_supplierdetail_icon.png' %}" alt="Update Complaint Report">
+          <span>Manage Supplier <br> Detail</span>
+        </button>
+      </form> 
+    </nav>
+
+    <!-- ====== Main Content ====== -->
+    <main class="main-content">
+      <div class="card">
+        <h2>Staff Dashboard</h2>
+        <p>Welcome, <strong>{{ staff_name }}</strong> ({{ staff_email }})</p>
+
+        <!-- 📦 Latest Inventory Additions -->
+        <h3>Latest Added Inventories</h3>
+        {% if latest_inventories %}
+        <table>
+          <tr>
+            <th>Inventory ID (ISN)</th>
+            <th>Inventory Name</th>
+            <th>Category</th>
+          </tr>
+          {% for inv in latest_inventories %}
+          <tr>
+            <td>{{ inv.ISN }}</td>
+            <td>{{ inv.inventory_Name }}</td>
+            <td>{{ inv.Category }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+        {% else %}
+        <p>No inventories found.</p>
+        {% endif %}
+
+        <br>
+
+        <!-- 🧾 Latest Inventory Complaints -->
+        <h3>Latest Inventory Complaints</h3>
+        {% if latest_complaints %}
+        <table>
+          <tr>
+            <th>Complaint ID</th>
+            <th>Title</th>
+            <th>Date</th>
+          </tr>
+          {% for comp in latest_complaints %}
+          <tr>
+            <td>{{ comp.complaintID }}</td>
+            <td>{{ comp.title }}</td>
+            <td>{{ comp.created_at|date:"Y-m-d H:i" }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+        {% else %}
+        <p>No complaints found.</p>
+        {% endif %}
+      </div>
+    </main>
+  </div>
+
+<script>
+  // Robust sidebar toggle + remember state
+  document.addEventListener('DOMContentLoaded', () => {
+    const sidebar = document.getElementById('sidebar');
+
+    // Safety: if sidebar missing, do nothing
+    if (!sidebar) return;
+
+    // Restore saved state
+    try {
+      const saved = localStorage.getItem('staff_sidebar_state'); // key specific to staff sidebar
+      if (saved === 'collapsed') sidebar.classList.add('collapsed');
+      else sidebar.classList.remove('collapsed');
+    } catch (e) {
+      console.warn('Could not read sidebar state from localStorage', e);
+    }
+
+    // If your HTML uses an inline onclick="toggleSidebar()", keep it.
+    // We also expose a global function so inline calls work (and other templates that use it continue to work).
+    window.toggleSidebar = function () {
+      sidebar.classList.toggle('collapsed');
+      // persist
+      try {
+        if (sidebar.classList.contains('collapsed')) {
+          localStorage.setItem('staff_sidebar_state', 'collapsed');
+        } else {
+          localStorage.setItem('staff_sidebar_state', 'expanded');
+        }
+      } catch (e) {
+        console.warn('Could not save sidebar state', e);
+      }
+    };
+
+    // Optional: if you prefer event-listener style (no inline onclick), attach it safely to the first .hamburger in #sidebar
+    const hamburger = sidebar.querySelector('.hamburger');
+    if (hamburger) {
+      // Avoid adding duplicate listeners if your HTML already calls toggleSidebar inline.
+      // We'll add a listener only if the element has no inline onclick attribute.
+      const hasInline = hamburger.getAttribute('onclick');
+      if (!hasInline) {
+        hamburger.addEventListener('click', window.toggleSidebar);
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

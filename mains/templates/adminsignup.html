@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIMS</title>
+  {% load static %}
+  <style>
+    /* Base layout */
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    /* Logo */
+    header img {
+      width: 140px;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    /* Registration box */
+    .role-box {
+      background-color: #ffffff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 360px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Form styling */
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 14px;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    input {
+      padding: 7px 10px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus {
+      border-color: #007bff;
+    }
+
+    input[disabled] {
+      background-color: #f5f5f5;
+      color: #555;
+    }
+
+    /* Button container */
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .back-btn {
+      background-color: #6c757d;
+    }
+
+    .back-btn:hover {
+      background-color: #5a6268;
+    }
+
+    /* Messages */
+    .messages {
+      margin-bottom: 10px;
+    }
+
+    .messages p {
+      padding: 8px;
+      border-radius: 5px;
+      font-size: 14px;
+      margin: 0 0 10px 0;
+      text-align: center;
+    }
+
+    .messages .success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .messages .error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    #error-message {
+      text-align: center;
+      color: red;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="{% static 'logo/logo-kpm.png' %}" alt="KPM Logo">
+  </header>
+
+  <div class="role-box">
+    <h2>Register as {{ role|title }}</h2>
+
+    <form method="post" onsubmit="return validatePasswords()">
+      {% csrf_token %}
+
+      <label>Role:</label>
+      <input type="text" value="{{ role|title }}" disabled>
+      <input type="hidden" name="role" value="{{ role }}">
+
+      <label>NRIC:</label>
+      <input type="text" name="NRIC" required>
+
+      <label>Name:</label>
+      <input type="text" name="name" required>
+
+      <label>Email:</label>
+      <input type="email" name="email" required>
+
+      <label>Password:</label>
+      <input type="password" name="password" id="password" required>
+
+      <label>Re-enter Password:</label>
+      <input type="password" name="reenterpassword" id="reenterpassword" required>
+
+      <p id="error-message"></p>
+
+      <div class="btn-container">
+        <button type="button" class="back-btn" onclick="window.location.href='{% url "signup" %}'">Back</button>
+        <button type="submit">Sign Up</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function validatePasswords() {
+      const pass = document.getElementById("password").value;
+      const confirm = document.getElementById("reenterpassword").value;
+      const error = document.getElementById("error-message");
+
+      if (pass !== confirm) {
+        error.textContent = "❌ Passwords do not match!";
+        return false;
+      }
+
+      error.textContent = "";
+      return true;
+    }
+  </script>
+</body>
+</html>

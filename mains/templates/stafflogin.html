@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIMS - Staff Login</title>
+     {% load static %}
+    <link rel="icon" type="image/png" href="{% static 'logo/favicon.png' %}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Logo */
+        #logo img {
+            width: 180px;
+            height: auto;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        /* Role selector */
+        .user-role-selector {
+            display: flex;
+            justify-content: center;
+            background-color: #f7f7f7;
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            width: fit-content;
+        }
+
+        .role-button {
+            border: none;
+            background: none;
+            padding: 10px 20px;
+            font-size: 15px;
+            font-family: inherit;
+            cursor: pointer;
+            color: #6c757d;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .role-button.active {
+            background-color: #ffffff;
+            color: #003366;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+
+        .role-button:not(.active):hover {
+            color: #003366;
+            background-color: #ededed;
+        }
+
+        /* Login box */
+        .login-box {
+            background-color: white;
+            padding: 30px 35px;
+            border-radius: 10px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .login-box h1 {
+            margin-bottom: 20px;
+            color: #003366;
+            font-size: 22px;
+        }
+
+        .login-box input[type="text"],
+        .login-box input[type="password"],
+        .login-box input[type="submit"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .login-box input[type="submit"] {
+            background-color: #003366;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .login-box input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        /* Messages */
+        .messages p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .messages p.error {
+            color: red;
+        }
+
+        .messages p.success {
+            color: green;
+        }
+
+        /* Signup link */
+        .signup-link {
+            margin-top: 15px;
+        }
+
+        .signup-link a {
+            text-decoration: none;
+            color: #003366;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="logo">
+        {% load static %}
+        <img src="{% static 'logo/logo-kpm.png' %}" alt="CIMS Logo">
+    </header>
+
+    <div class="user-role-selector">
+        <a href="{% url 'complainer' %}"><button class="role-button">Complainer</button></a>
+        <a href="{% url 'staff' %}"><button class="role-button active">Staff</button></a>
+        <a href="{% url 'admin' %}"><button class="role-button">Admin</button></a>
+    </div>
+
+    <div class="login-box">
+        <h1>Login</h1>
+
+        {% if error_message %}
+        <div class="messages">
+            <p class="error">{{ error_message }}</p>
+        </div>
+        {% endif %}
+
+        <form action="{% url 'staff' %}" method="POST">
+            {% csrf_token %}
+            <input type="text" name="email1" placeholder="Staff Email" required>
+            <input type="password" name="password1" placeholder="Password" required>
+            <input type="submit" value="Login">
+        </form>
+
+        <div class="signup-link">
+            <a href="{% url 'signup' %}">Sign Up</a>
+        </div>
+    </div>
+
+</body>
+</html>

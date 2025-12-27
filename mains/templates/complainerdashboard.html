@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Complainer Dashboard | CIMS</title>
+  {% load static %}
+  <link rel="icon" type="image/png" href="{% static 'logo/favicon.png' %}">
+  <style>
+    /* Global */
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f9;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+    }
+
+    .header-left img {
+      width: 120px;
+      height: auto;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-info {
+      text-align: right;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .user-info p {
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .user-info form {
+      margin-top: 6px;
+    }
+
+    .logout-btn {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background-color 0.2s;
+    }
+
+    .logout-btn:hover {
+      background-color: #c82333;
+    }
+
+    .profile-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #007bff;
+    }
+
+    /* Layout after header */
+    .layout {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+/* Sidebar */
+.sidebar {
+  background: #0084ff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: white;
+  width: 220px;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: width 0.3s ease, padding 0.3s ease;
+  overflow: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.collapsed {
+  width: 60px;
+  padding: 20px 5px;
+  align-items: center;
+}
+
+.sidebar form {
+  width: 100%;
+}
+
+
+.sidebar button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 15px;
+  padding: 10px 12px;
+  text-align: left;
+  width: 100%;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, padding 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+/* Keep icon and text perfectly aligned vertically */
+.sidebar button img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  flex-shrink: 0;
+  margin-top: 1px; /* subtle tweak for perfect optical alignment */
+  transition: transform 0.2s;
+}
+
+.sidebar button:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.15);
+}
+
+.sidebar button:hover img {
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(1.15) invert(1) drop-shadow(0 0 6px rgba(255,255,255,0.7));
+}
+
+
+/* When collapsed, center only the icon */
+.sidebar.collapsed button {
+  justify-content: center;
+  padding: 10px;
+}
+
+.sidebar.collapsed button span {
+  display: none;
+}
+
+.sidebar.collapsed button img {
+  margin: 0;
+}
+
+
+.hamburger {
+  font-size: 20px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 15px;
+  align-self: flex-end;
+}
+
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 25px 40px;
+      overflow-y: auto;
+      transition: margin-left 0.3s ease;
+    }
+
+    h2 {
+      color: #007bff;
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+      font-weight: normal;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    img.proof-img {
+      width: 70px;
+      border-radius: 4px;
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      color: #777;
+    }
+
+.status-verified {
+  background: #d4edda;
+  color: #155724;
+}
+.status-unverified {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status-pending {
+  background: #fff3cd;
+  color: #856404;
+}
+.status-progress {
+  background: #cce5ff;
+  color: #004085;
+}
+.status-resolved {
+  background: #d4edda;
+  color: #155724;
+}
+.status-rejected {
+  background: #f8d7da;
+  color: #721c24;
+}
+.status-unknown {
+  background: #e2e3e5;
+  color: #383d41;
+}
+
+td.status-cell {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* make sure span itself centers nicely */
+td.status-cell span {
+  display: inline-block;
+  text-align: center;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 90px;
+}
+
+/* Center Complaint Status & Action headers */
+th:nth-child(7),
+th:nth-child(8) {
+  text-align: center;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  background: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.filter-bar label {
+  font-weight: 500;
+}
+
+.filter-bar select {
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <img src="{% static 'logo/logo-kpm.png' %}" alt="CIMS Logo">
+    </div>
+    <div class="header-right">
+      <div class="user-info">
+        <p><strong>{{ complainer_name }}</strong></p>
+        <p>ID: {{ complainer_id }}</p>
+        <form action="{% url 'complainerlogout' %}" method="POST">
+          {% csrf_token %}
+          <button type="submit" class="logout-btn">Logout</button>
+        </form>
+      </div>
+      <div class="profile-icon">
+        {{ complainer_name|first|upper }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Layout after header -->
+  <div class="layout">
+    <!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <button class="hamburger" id="toggle-btn">☰</button>
+
+  <form action="{% url 'newinventorycomplaint' %}" method="POST">
+    {% csrf_token %}
+    <button type="submit">
+      <img src="{% static 'images/complainer_newreport_icon.png' %}" alt="Track Status">
+      <span>New Inventory Complaint</span>
+    </button>
+  </form>
+
+  <form action="{% url 'trackcomplaintstatus' %}" method="POST">
+    {% csrf_token %}
+    <button type="submit">
+      <img src="{% static 'images/complainer_search_icon.png' %}" alt="Track Status">
+      <span>Track Complaint Status</span>
+    </button>
+  </form>
+</div>
+
+
+    <!-- Main content -->
+    <div class="main-content">
+      <h2>Your Submitted Complaints</h2>
+
+    <div class="filter-bar">
+      <label for="filterVerification">Verification Status:</label>
+      <select id="filterVerification">
+        <option value="all">All</option>
+        <option value="VERIFIED">Verified</option>
+        <option value="UNVERIFIED">Unverified</option>
+      </select>
+
+      <label for="filterComplaint">Taken Action:</label>
+      <select id="filterComplaint">
+        <option value="all">All</option>
+        <option value="UNRESOLVED">Unresolved</option>
+        <option value="IN-PROGRESS">In-Progress</option>
+        <option value="RESOLVED">Resolved</option>
+      </select>
+    </div>
+
+
+      {% if complaints %}
+      <table>
+        <thead>
+          <tr>
+            <th>Complaint ID</th>
+            <th>Inventory Serial Number</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Photo</th>
+            <th>Date Submitted</th>
+            <th>Verification Status</th>
+            <th>Taken Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for complaint in complaints %}
+          <tr>
+            <td>{{ complaint.complaintID }}</td>
+            <td>{{ complaint.ISN }}</td>
+            <td>{{ complaint.title }}</td>
+            <td>{{ complaint.description }}</td>          
+            <td>
+              {% if complaint.photo_proof %}
+              <img src="{{ complaint.photo_proof.url }}" class="proof-img" alt="Proof">
+              {% else %}
+              No photo
+              {% endif %}
+            </td>
+            <td>{{ complaint.created_at|date:"d M Y, h:i A" }}</td>
+            <td class="status-cell">
+              {% if complaint.verification_status == "VERIFY" %}
+                <span class="status-verified">VERIFIED</span>
+              {% elif complaint.verification_status == "UNVERIFY" %}
+                <span class="status-unverified">UNVERIFIED</span>
+              {% endif %}
+            </td>   
+              <td class="status-cell">
+                {% if complaint.complaint_status == "Pending" %}
+                  <span class="status-pending">PENDING</span>
+                {% elif complaint.complaint_status == "IN-PROGRESS" %}
+                  <span class="status-progress">IN-PROGRESS</span>
+                {% elif complaint.complaint_status == "RESOLVED" %}
+                  <span class="status-resolved">RESOLVED</span>
+                {% elif complaint.complaint_status == "UNRESOLVED" %}
+                  <span class="status-rejected">UNRESOLVED</span>
+                {% else %}
+                  <span class="status-unknown">UNKNOWN</span>
+                {% endif %}
+              </td> 
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="no-data">
+        <p>No complaints submitted yet.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+<!-- Sidebar Toggle Script -->
+<script>
+  const toggleBtn = document.getElementById('toggle-btn');
+  const sidebar = document.getElementById('sidebar');
+
+  // ✅ Restore sidebar state from localStorage
+  const savedState = localStorage.getItem('sidebarState');
+  if (savedState === 'collapsed') {
+    sidebar.classList.add('collapsed');
+  }
+
+  // ✅ Toggle sidebar + remember the state
+  toggleBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('collapsed');
+
+    // Save the state to localStorage
+    if (sidebar.classList.contains('collapsed')) {
+      localStorage.setItem('sidebarState', 'collapsed');
+    } else {
+      localStorage.setItem('sidebarState', 'expanded');
+    }
+  });
+</script>
+
+<script>
+  // --- FILTER FUNCTIONALITY ---
+  const filterVerification = document.getElementById('filterVerification');
+  const filterComplaint = document.getElementById('filterComplaint');
+  const tableRows = document.querySelectorAll('tbody tr');
+
+  function filterTable() {
+    const verificationValue = filterVerification.value.toUpperCase();
+    const complaintValue = filterComplaint.value.toUpperCase();
+
+    tableRows.forEach(row => {
+      const verificationText = row.querySelector('td:nth-child(7) span')?.textContent.toUpperCase() || '';
+      const complaintText = row.querySelector('td:nth-child(8) span')?.textContent.toUpperCase() || '';
+
+      const matchesVerification = (verificationValue === 'ALL' || verificationText === verificationValue);
+      const matchesComplaint = (complaintValue === 'ALL' || complaintText === complaintValue);
+
+      if (matchesVerification && matchesComplaint) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  filterVerification.addEventListener('change', filterTable);
+  filterComplaint.addEventListener('change', filterTable);
+</script>
+
+
+
+  
+
+</body>
+</html>
