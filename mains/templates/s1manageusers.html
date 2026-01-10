@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Staff | Manage Users | CIMS</title>
+  {% load static %}
+  <link rel="icon" type="image/png" href="{% static 'logo/favicon.png' %}">
+  <style>
+    /* ====== Global Styles (Matches staffdashboard.html) ====== */
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f9;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ====== Header ====== */
+    .header {
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+      position: sticky;
+      top: 0;
+    }
+
+    .header-left img { width: 120px; height: auto; }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 280px;
+      justify-content: flex-end;
+    }
+
+    .user-info { text-align: right; font-size: 14px; color: #333; min-width: 160px; }
+    .user-info p { margin: 0; line-height: 1.2; }
+    .user-info form { margin-top: 6px; }
+
+    .logout-btn {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background-color 0.2s;
+    }
+
+    .profile-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #007bff;
+    }
+
+    /* ====== Layout ====== */
+    .layout { display: flex; flex: 1; overflow: hidden; }
+
+    /* ====== Sidebar ====== */
+    .sidebar {
+      background: #0084ff;
+      color: white;
+      width: 220px;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: width 0.3s ease;
+      overflow: hidden;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .sidebar.collapsed { width: 60px; padding: 20px 5px; align-items: center; }
+
+    .sidebar button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 15px;
+      padding: 10px 12px;
+      text-align: left;
+      width: 100%;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .sidebar button img {
+      width: 24px;
+      height: 24px;
+      filter: brightness(0) invert(1);
+    }
+
+    .sidebar.collapsed span { display: none; }
+
+    .hamburger {
+      font-size: 20px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      margin-bottom: 15px;
+      align-self: flex-end;
+    }
+
+    /* ====== Main Content & Cards ====== */
+    .main-content {
+      flex: 1;
+      margin-left: 220px;
+      padding: 40px 20px;
+      transition: margin-left 0.3s ease;
+    }
+
+    .sidebar.collapsed ~ .main-content { margin-left: 60px; }
+
+    .card {
+      background: #ffffff;
+      padding: 25px 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 900px;
+      margin: auto;
+      margin-bottom: 30px;
+    }
+
+    /* ====== Form Styling ====== */
+    .form-section h3 { color: #003366; margin-top: 0; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    .submit-btn {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      font-size: 15px;
+    }
+
+    /* ====== User Table & Search ====== */
+    .search-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 300px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 10px 10px 35px;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      color: #888;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .user-row:hover { background-color: #f8faff; }
+
+    /* ====== Badges ====== */
+    .badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    .badge-staff { background: #d4edda; color: #155724; }
+    .badge-admin { background: #fff3cd; color: #856404; }
+    .badge-complainer { background: #cce5ff; color: #004085; }
+
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <img src="{% static 'logo/logo-kpm.png' %}" alt="CIMS Logo">
+    </div>
+    <div class="header-right">
+      <div class="user-info">
+        <p><strong>{{ staff_name }}</strong></p>
+        <p>{{ staff_email }}</p>
+        <form action="{% url 'stafflogout' %}" method="POST">
+          {% csrf_token %}
+          <button type="submit" class="logout-btn">Logout</button>
+        </form>
+      </div>
+      <div class="profile-icon">{{ staff_name|first|upper }}</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      
+      <form action="{% url 'staffdashboard' %}" method="GET">
+        <button type="submit">
+          <img src="{% static 'images/staff_manageinventory_icon.png' %}">
+          <span>Dashboard</span>
+        </button>
+      </form>
+
+      <form action="{% url 'manageinventoryequipment' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">
+          <img src="{% static 'images/staff_manageinventory_icon.png' %}">
+          <span>Manage Inventory</span>
+        </button>
+      </form>
+
+      <form action="{% url 'manage_users' %}" method="GET">
+        <button type="submit" style="background: rgba(255,255,255,0.2);">
+          <img src="{% static 'images/staff_manageuser_icon.png' %}">
+          <span>Manage Users</span>
+        </button>
+      </form>
+    </nav>
+
+<main class="main-content">
+  <div class="card">
+    <h2 style="margin-bottom: 25px;">User Management Center</h2>
+
+    <div style="display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 2px solid #eee; padding-bottom: 15px;">
+      <button id="btn-list" onclick="showSection('list')" 
+              style="flex: 1; padding: 12px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; background: #007bff; color: white;">
+        📋 View Existing Users
+      </button>
+      <button id="btn-reg" onclick="showSection('reg')" 
+              style="flex: 1; padding: 12px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; background: #e9ecef; color: #333;">
+        ➕ Register New User
+      </button>
+    </div>
+
+    <div id="section-list">
+      <div class="search-container">
+        <h3 style="margin:0; color:#003366;">System User Directory</h3>
+        <div class="search-box">
+          <span style="position: absolute; left: 12px; top: 10px;">🔍</span>
+          <input type="text" id="userSearch" onkeyup="filterUsers()" placeholder="Search name or ID...">
+        </div>
+      </div>
+
+      <table id="userTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>ID / Email</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in all_staff %}
+          <tr class="user-row">
+            <td><strong>{{ s.staffname }}</strong></td>
+            <td>{{ s.staffemail }}</td>
+            <td><span class="badge badge-staff">STAFF</span></td>
+          </tr>
+          {% endfor %}
+          {% for a in all_admins %}
+          <tr class="user-row">
+            <td><strong>{{ a.adminname }}</strong></td>
+            <td>{{ a.adminNRIC }}</td>
+            <td><span class="badge badge-admin">ADMIN</span></td>
+          </tr>
+          {% endfor %}
+          {% for c in all_complainers %}
+          <tr class="user-row">
+            <td><strong>{{ c.complainername }}</strong></td>
+            <td>{{ c.complainerid }}</td>
+            <td><span class="badge badge-complainer">COMPLAINER</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div id="section-reg" style="display: none;">
+      <div class="form-section">
+        <h3>Account Registration Form</h3>
+        <form method="POST">
+          {% csrf_token %}
+          <div class="form-group">
+            <label>Role</label>
+            <select name="role" id="roleSelect" onchange="toggleExtraFields()">
+              <option value="complainer">Complainer</option>
+              <option value="staff">Staff Member</option>
+              <option value="admin">Administrator</option>
+            </select>
+          </div>
+          
+          <div class="form-group" id="compIdGroup">
+            <label>Complainer ID</label>
+            <input type="text" name="ComplainerID" placeholder="e.g. BCS2311-001">
+          </div>
+
+          <div class="form-group" id="nricGroup" style="display:none;">
+            <label>Admin NRIC</label>
+            <input type="text" name="NRIC" placeholder="e.g. 050101140000">
+          </div>
+
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" required>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+          </div>
+
+          <div class="form-group">
+            <label>Temporary Password</label>
+            <input type="password" name="password" required>
+          </div>
+
+          <button type="submit" class="submit-btn" style="background-color: #28a745;">Complete Registration</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  // Function to toggle between sections
+  function showSection(section) {
+    const listSec = document.getElementById('section-list');
+    const regSec = document.getElementById('section-reg');
+    const btnList = document.getElementById('btn-list');
+    const btnReg = document.getElementById('btn-reg');
+
+    if (section === 'list') {
+      listSec.style.display = 'block';
+      regSec.style.display = 'none';
+      btnList.style.background = '#007bff';
+      btnList.style.color = 'white';
+      btnReg.style.background = '#e9ecef';
+      btnReg.style.color = '#333';
+    } else {
+      listSec.style.display = 'none';
+      regSec.style.display = 'block';
+      btnReg.style.background = '#28a745';
+      btnReg.style.color = 'white';
+      btnList.style.background = '#e9ecef';
+      btnList.style.color = '#333';
+    }
+  }
+
+  // Original script functions
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    sidebar.classList.toggle('collapsed');
+    localStorage.setItem('staff_sidebar_state', sidebar.classList.contains('collapsed') ? 'collapsed' : 'expanded');
+  }
+
+  function toggleExtraFields() {
+    const role = document.getElementById('roleSelect').value;
+    document.getElementById('nricGroup').style.display = (role === 'admin') ? 'block' : 'none';
+    document.getElementById('compIdGroup').style.display = (role === 'complainer') ? 'block' : 'none';
+  }
+
+  function filterUsers() {
+    const filter = document.getElementById('userSearch').value.toLowerCase();
+    const rows = document.querySelectorAll('.user-row');
+    rows.forEach(row => {
+      row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,662 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$0eDk4Xz9EXCvKlCvabFMmx$+9/WfQPxMCWnMvHXNi64+KgcxHzn0uooBoNavMYswsw=",
+    "last_login": "2025-12-27T10:29:00.282Z",
+    "is_superuser": true,
+    "username": "amin",
+    "first_name": "",
+    "last_name": "",
+    "email": "larva756@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2025-10-13T23:03:16.567Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "3vlvncci9lz7d6k8rl7aggtwprba2eat",
+  "fields": {
+    "session_data": ".eJyrViouSUxLi0_NTczMUbJSKsqvSsxL1CsuzU3Mc8hNLErUS88v08utVNKBKsxLzE0FqgsCq1NIyswryVQIBqlWqgUAJTsbSQ:1vF68O:9QaGXvpk0TekspIEZRZoGEErpY7tX8rum171BPZNa1Y",
+    "expire_date": "2025-11-15T07:34:48.611Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "6a2ip7am8f2116285yc19yyxg9cqldyg",
+  "fields": {
+    "session_data": ".eJyrViouSUxLi0_NTczMUbJSKsqvSsxL1CsuzU3Mc8hNLErUS88v08utVNKBKsxLzE0FqgsCq1NIyswryVQIBqlWqgUAJTsbSQ:1vIeRX:B4eZYSEtmg48EO67oy5iz72x7IhJb7je8puvavFI_OA",
+    "expire_date": "2025-11-25T02:49:15.295Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "7tn2rqh1ksodcmfgg9vn89x5vuluyrcg",
+  "fields": {
+    "session_data": ".eJyrViouSUxLi0_NTczMUbJSKsqvSsxL1CsuzU3Mc8hNLErUS88v08utVNKBKsxLzE0FqgsCq1NIyswryVQIBqlWqgUAJTsbSQ:1vFREP:7mYrt3y0qCDaWgh_oDMdfMpvCnIbEGve3NUNHCsy87s",
+    "expire_date": "2025-11-16T06:06:25.673Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "ekr9jah6plc01ozcfejd8j68beb9r9fd",
+  "fields": {
+    "session_data": ".eJyrVkpMyc3Mi88rykxWslIyMDUwNjIGkoYGpko6MLnE3FSgnCOQnZKYm5iZB5dJBfJygFI5iUVliWlF-blppSWlRakO6SBxveT8XKVaAN2-IIc:1vAiQl:92SSShkuXc68qfqhMGEa3GBEbtEme7QVs80be6dj-LM",
+    "expire_date": "2025-11-03T05:27:39.077Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "jx7w3ts0zplnwoa62k4pfapl50w9ixx2",
+  "fields": {
+    "session_data": ".eJyrViouSUxLi0_NTczMUbKC8Iwd0kFcveT8XCUdqIK8xNxUoHxQflViXqJCcGluYp5SLQCzuxXF:1vBN9P:CjdXl4EJMeTE2KHbivdV2KOnBtmNknIxR9WdoRRv34s",
+    "expire_date": "2025-11-05T00:56:27.360Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "q3jih5sfzy2n2mvhzxks5v680vt4tk46",
+  "fields": {
+    "session_data": ".eJyrViouSUxLi0_NTczMUbKC8Iwc0kFcveT8XCUdqIK8xNxUoHxuaV5VZpFSLQA38BPa:1vANyA:5y0nsg1j3R7krffxQBnrKE0Z_p8bM5Tm-qZmt0sXrx0",
+    "expire_date": "2025-11-02T07:36:46.736Z"
+  }
+},
+{
+  "model": "mains.complainer",
+  "pk": "BCS2311-001",
+  "fields": {
+    "complainername": "aziz",
+    "complaineremail": "test1@example.com",
+    "complainerpassword": "pbkdf2_sha256$1200000$zxeKTd9mHbOHQslG3HJQ6Z$hclCAJF4G37HlSE8w8dI4XONlqu+uUh+/+0YGFL43K4="
+  }
+},
+{
+  "model": "mains.complainer",
+  "pk": "BCS2311-014",
+  "fields": {
+    "complainername": "MUHAMMAD AL AMIN BIN UDINOR RIZAL",
+    "complaineremail": "coldlava100@gmail.com",
+    "complainerpassword": "pbkdf2_sha256$870000$jKoatDFkuwTIMwtKztB61b$MxnDameRcIlYcMygoeTabmNCldN2mxil0j+21niQfKY="
+  }
+},
+{
+  "model": "mains.complainer",
+  "pk": "complainer",
+  "fields": {
+    "complainername": "complainer",
+    "complaineremail": "complainer1@gmail.com",
+    "complainerpassword": "pbkdf2_sha256$1200000$zfGMyEQPxWVgZJe8PZKxjC$O3EuhQQr/FC9DBAm3pXx4JPAKccZDrptec3fL5nlaCY="
+  }
+},
+{
+  "model": "mains.staff",
+  "pk": "admin@example.com",
+  "fields": {
+    "staffname": "admin",
+    "staffpassword": "pbkdf2_sha256$1200000$awIX1MPcLRUc33VG9Dt7o0$+9qYIj0aoshS1hHZhbXX6wY+2ecvwRvRYm08hg9i0Gc="
+  }
+},
+{
+  "model": "mains.staff",
+  "pk": "rozana.suman@mara.gov.my",
+  "fields": {
+    "staffname": "Rozana binti Suman",
+    "staffpassword": "pbkdf2_sha256$870000$PlHXOoTKrJ9Qp68BoCf70n$aUVGW3ztn1E2mpDlPqbhEEqM++CoLgR24ys/4c+LRKw="
+  }
+},
+{
+  "model": "mains.admin",
+  "pk": "050323050105",
+  "fields": {
+    "adminname": "MUHAMMAD AL AMIN BIN UDINOR RIZAL",
+    "adminemail": "larva756@gmail.com",
+    "adminpassword": "pbkdf2_sha256$870000$Nb4jS8j4xaPu7rrteYW9ed$mqSipO8080WNiI+AxqXGEvw4Xw5Dxfv90ZKyCZiJb/Q="
+  }
+},
+{
+  "model": "mains.admin",
+  "pk": "12345678",
+  "fields": {
+    "adminname": "admin",
+    "adminemail": "admin@example.com",
+    "adminpassword": "pbkdf2_sha256$1200000$h83B5olFNYJyPaDo7yS4qa$1d5UDkuwt9WoFYwFxKDfERUgF5UVOirLA31tZ6D4QAo="
+  }
+},
+{
+  "model": "mains.complaint",
+  "pk": "CRJH2SX",
+  "fields": {
+    "complainer": "BCS2311-014",
+    "ISN": "7654322148328",
+    "title": "Scratch Whiteboard",
+    "description": "The Whiteboard is scratch and makes it hard to write.",
+    "photo_proof": "complaint_photos/IMG-20250620-WA0010.jpg",
+    "created_at": "2025-11-02T06:04:52.267Z",
+    "verification_status": "VERIFY",
+    "complaint_status": "RESOLVED"
+  }
+},
+{
+  "model": "mains.complaint",
+  "pk": "CWH3ADA",
+  "fields": {
+    "complainer": "BCS2311-014",
+    "ISN": "UDVJTSM191448342",
+    "title": "The laptop often stuck",
+    "description": "The laptop often stuck during boot up, and even after booting up, it's really slow",
+    "photo_proof": "complaint_photos/IMG_20251011_103534.jpg",
+    "created_at": "2025-11-04T17:03:20.887Z",
+    "verification_status": "VERIFY",
+    "complaint_status": "IN-PROGRESS"
+  }
+},
+{
+  "model": "mains.complaint",
+  "pk": "CYYJQM2",
+  "fields": {
+    "complainer": "BCS2311-014",
+    "ISN": "NVM89763212",
+    "title": "Smart TV isn't responding",
+    "description": "Tried turning on using the remote controller, it doesn't work",
+    "photo_proof": "complaint_photos/smarttv.jpg",
+    "created_at": "2025-11-11T03:01:21.349Z",
+    "verification_status": "VERIFY",
+    "complaint_status": "IN-PROGRESS"
+  }
+},
+{
+  "model": "mains.supplier",
+  "pk": "001",
+  "fields": {
+    "SupplierName": "Advance Future Technology (M) Sdn Bhd",
+    "PhoneNo": "03-6051 2723",
+    "Email": "Sales@aft2u.com.my"
+  }
+},
+{
+  "model": "mains.supplier",
+  "pk": "009",
+  "fields": {
+    "SupplierName": "AMINERS ENTERTAINMENT SDN BHD",
+    "PhoneNo": "012-6479370",
+    "Email": "larva756@gmail.com"
+  }
+},
+{
+  "model": "mains.inventory",
+  "pk": "UDJTSM191448350",
+  "fields": {
+    "Category": "IT ASSET",
+    "inventory_Name": "DESKTOP",
+    "inventory_Model": "Acer Veriton M2630G",
+    "inventory_Note": "-",
+    "SupplierID": "009",
+    "admin_verification": "APPROVED"
+  }
+},
+{
+  "model": "mains.inventory",
+  "pk": "UDJTSM191448355",
+  "fields": {
+    "Category": "IT ASSET",
+    "inventory_Name": "DESKTOP",
+    "inventory_Model": "Acer Veriton M2630G",
+    "inventory_Note": "-",
+    "SupplierID": "001",
+    "admin_verification": "APPROVED"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2025-10-13T23:05:33.149Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "456",
+    "object_repr": "Complainer object (456)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Complainerpassword\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2025-10-14T12:10:24.222Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "BCS2311-001",
+    "object_repr": "Complainer object (BCS2311-001)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Complainerpassword\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2025-10-14T12:10:40.305Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "BCS2311-001",
+    "object_repr": "Complainer object (BCS2311-001)",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 4,
+  "fields": {
+    "action_time": "2025-10-14T12:11:12.637Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "BCS2311-001",
+    "object_repr": "Complainer object (BCS2311-001)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 5,
+  "fields": {
+    "action_time": "2025-10-18T07:17:23.458Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "supplier"
+    ],
+    "object_id": "12346",
+    "object_repr": "Supplier object (12346)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 6,
+  "fields": {
+    "action_time": "2025-10-18T07:17:23.458Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "supplier"
+    ],
+    "object_id": "123456789",
+    "object_repr": "Supplier object (123456789)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 7,
+  "fields": {
+    "action_time": "2025-10-18T07:17:23.458Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "supplier"
+    ],
+    "object_id": "1234",
+    "object_repr": "Supplier object (1234)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 8,
+  "fields": {
+    "action_time": "2025-10-18T07:17:23.458Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "supplier"
+    ],
+    "object_id": "123",
+    "object_repr": "Supplier object (123)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 9,
+  "fields": {
+    "action_time": "2025-10-18T07:17:23.458Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "supplier"
+    ],
+    "object_id": "1111",
+    "object_repr": "Supplier object (1111)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 10,
+  "fields": {
+    "action_time": "2025-10-22T15:43:56.085Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "BCS2311-014",
+    "object_repr": "Complainer object (BCS2311-014)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 11,
+  "fields": {
+    "action_time": "2025-10-22T16:16:51.946Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "BCS2311-006",
+    "object_repr": "Complainer object (BCS2311-006)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 12,
+  "fields": {
+    "action_time": "2025-10-22T16:16:51.946Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "BCS2311-005",
+    "object_repr": "Complainer object (BCS2311-005)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 13,
+  "fields": {
+    "action_time": "2025-10-22T16:16:51.947Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "BCS2311-003",
+    "object_repr": "Complainer object (BCS2311-003)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 14,
+  "fields": {
+    "action_time": "2025-10-22T16:16:51.947Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "BCS2311-002",
+    "object_repr": "Complainer object (BCS2311-002)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 15,
+  "fields": {
+    "action_time": "2025-10-22T16:16:51.947Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "BCS2311-001",
+    "object_repr": "Complainer object (BCS2311-001)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 16,
+  "fields": {
+    "action_time": "2025-10-22T16:16:51.947Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "456",
+    "object_repr": "Complainer object (456)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 17,
+  "fields": {
+    "action_time": "2025-10-22T16:16:51.947Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "1234",
+    "object_repr": "Complainer object (1234)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 18,
+  "fields": {
+    "action_time": "2025-10-22T16:16:51.947Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "123",
+    "object_repr": "Complainer object (123)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 19,
+  "fields": {
+    "action_time": "2025-10-22T16:20:46.671Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "inventory"
+    ],
+    "object_id": "wqsdaesfg",
+    "object_repr": "wqsdaesfg - asdf",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 20,
+  "fields": {
+    "action_time": "2025-10-22T16:20:46.671Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "inventory"
+    ],
+    "object_id": "12121221",
+    "object_repr": "12121221 - Table Tabole",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 21,
+  "fields": {
+    "action_time": "2025-10-22T16:40:29.950Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "supplier"
+    ],
+    "object_id": "456",
+    "object_repr": "456",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 22,
+  "fields": {
+    "action_time": "2025-10-22T16:40:29.950Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "supplier"
+    ],
+    "object_id": "123",
+    "object_repr": "123",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 23,
+  "fields": {
+    "action_time": "2025-10-22T16:40:29.950Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "supplier"
+    ],
+    "object_id": "050505005",
+    "object_repr": "050505005",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 24,
+  "fields": {
+    "action_time": "2025-12-27T10:25:25.709Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "BCS2311-028",
+    "object_repr": "Complainer object (BCS2311-028)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 25,
+  "fields": {
+    "action_time": "2025-12-27T10:29:05.088Z",
+    "user": [
+      "amin"
+    ],
+    "content_type": [
+      "mains",
+      "complainer"
+    ],
+    "object_id": "BCS2311-028",
+    "object_repr": "Complainer object (BCS2311-028)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+}
+]

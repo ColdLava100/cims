@@ -580,6 +580,14 @@ th {
         </button>
       </form> 
 
+    <form action="{% url 'manage_users' %}" method="GET">
+        {% csrf_token %}
+        <button type="submit">
+            <img src="{% static 'images/staff_manageuser_icon.png' %}" alt="Manage Users">
+            <span>Manage Users <br> & Registration</span>
+        </button>
+    </form>
+
     </nav>
 
 

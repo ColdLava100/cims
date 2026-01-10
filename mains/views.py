@@ -1192,3 +1192,70 @@ def trackcomplaintstatus(request):
         'complaint': complaint,
         'query': query,
     })
+
+#Newly added function
+
+def manage_users(request):
+    # Security: Ensure only a logged-in Staff can access this
+    if 'staff_email' not in request.session:
+        messages.warning(request, "⚠️ Unauthorized access. Please log in as staff.")
+        return redirect('staff')
+
+    staff_name = request.session.get('staff_name')
+    staff_email = request.session.get('staff_email')
+
+    if request.method == "POST":
+        role = request.POST.get("role")
+        name = request.POST.get("name")
+        email = request.POST.get("email")
+        password = request.POST.get("password")
+        
+        # Logic for adding Complainers
+        if role == "complainer":
+            comp_id = request.POST.get("ComplainerID")
+            if Complainer.objects.filter(complainerid=comp_id).exists():
+                messages.error(request, "⚠️ Complainer ID already exists.")
+            else:
+                Complainer.objects.create(
+                    complainerid=comp_id,
+                    complainername=name,
+                    complaineremail=email,
+                    complainerpassword=make_password(password)
+                )
+                messages.success(request, f"✅ Complainer {name} added successfully!")
+
+        # Logic for adding Staff
+        elif role == "staff":
+            if Staff.objects.filter(staffemail=email).exists():
+                messages.error(request, "⚠️ Staff email already exists.")
+            else:
+                Staff.objects.create(
+                    staffemail=email,
+                    staffname=name,
+                    staffpassword=make_password(password)
+                )
+                messages.success(request, f"✅ Staff {name} added successfully!")
+
+        # Logic for adding Admin
+        elif role == "admin":
+            nric = request.POST.get("NRIC")
+            if Admin.objects.filter(adminNRIC=nric).exists():
+                messages.error(request, "⚠️ Admin NRIC already exists.")
+            else:
+                Admin.objects.create(
+                    adminNRIC=nric,
+                    adminname=name,
+                    adminemail=email,
+                    adminpassword=make_password(password)
+                )
+                messages.success(request, f"✅ Admin {name} added successfully!")
+
+    # Fetch data for the lists
+    context = {
+        'staff_name': staff_name,
+        'staff_email': staff_email,
+        'all_staff': Staff.objects.all(),
+        'all_admins': Admin.objects.all(),
+        'all_complainers': Complainer.objects.all(),
+    }
+    return render(request, 's1manageusers.html', context)

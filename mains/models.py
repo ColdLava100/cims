@@ -6,18 +6,18 @@ class Complainer(models.Model):
     complainerid = models.CharField(max_length=20, primary_key=True)
     complainername = models.CharField(max_length=100)
     complaineremail = models.EmailField()
-    complainerpassword = models.CharField(max_length=30)
+    complainerpassword = models.CharField(max_length=128)
 
 class Staff(models.Model):
     staffemail = models.EmailField(primary_key=True)
     staffname = models.CharField(max_length=100)
-    staffpassword = models.CharField(max_length=30)
+    staffpassword = models.CharField(max_length=128)
 
 class Admin(models.Model):
     adminNRIC = models.CharField(max_length=12, primary_key=True)
     adminname = models.CharField(max_length=100)
     adminemail = models.EmailField()
-    adminpassword = models.CharField(max_length=30)
+    adminpassword = models.CharField(max_length=128)
 
 class Complaint(models.Model):
     complaintID = models.CharField(primary_key=True, max_length=10, editable=False)

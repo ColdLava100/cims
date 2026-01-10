@@ -50,6 +50,7 @@ urlpatterns = [
     path('cims/admin/subsupplierdetailpage/<str:SupplierID>/', views.subsupplierdetailpage, name='subsupplierdetailpage'),
     path('cims/admin/supplierreport/', views.supplierrecordreport, name='supplierrecordreport'),
     path('cims/admin/supplierprint/', views.supplierrecordprint, name='supplierrecordprint'),
+    path('cims/admin/manageusers/', views.manage_users, name='manage_users')
 
 
 
