@@ -414,15 +414,19 @@ td.status-cell span {
               <tr><th>Inventory Serial Number</th><td>{{ complaint.ISN }}</td></tr>
               <tr><th>Title</th><td>{{ complaint.title }}</td></tr>
               <tr><th>Description</th><td>{{ complaint.description }}</td></tr>
-              <tr>
-                <th>Photo Proof</th>
-                <td>
-                  {% if complaint.photo_proof %}
-                    <img src="{{ complaint.photo_proof.url }}" alt="proof">
-                  {% else %}
-                    No image uploaded.
-                  {% endif %}
-                </td>
+                <tr>
+                  <th>Photo Proof</th>
+                  <td>
+                    {% if complaint.photo_proof %}
+                        <div style="margin-top: 10px;">
+                            <img src="{{ complaint.photo_proof }}" 
+                                alt="Complaint Proof" 
+                                style="max-width: 100%; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        </div>
+                    {% else %}
+                        <p><em>No photo proof provided.</em></p>
+                    {% endif %}
+                  </td>
               </tr>
               <tr><th>Date Submitted</th><td>{{ complaint.created_at }}</td></tr>
 

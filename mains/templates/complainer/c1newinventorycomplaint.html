@@ -469,33 +469,32 @@ button[disabled],
 
 
     <!-- MAIN CONTENT: centered complaint form only (header/sidebar unchanged) -->
-    <div class="main-content">
-      <div class="card" role="region" aria-label="New Inventory Complaint form">
-        <h2>New Inventory Complaint</h2>
+      <div class="main-content">
+        <div class="card">
+          <h2>New Inventory Complaint</h2>
 
-        <form action="{% url 'newinventorycomplaint' %}" method="POST" enctype="multipart/form-data">
-          {% csrf_token %}
+          <form action="{% url 'newinventorycomplaint' %}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
 
-          <label for="ISN">Inventory Serial Number</label>
-          <input type="text" id="ISN" name="ISN" required>
+            <label for="ISN">Inventory Serial Number</label>
+            <input type="text" id="ISN" name="ISN" required>
 
-          <label for="Title">Title</label>
-          <input type="text" id="Title" name="Title" required>
+            <label for="Title">Title</label>
+            <input type="text" id="Title" name="Title" required>
 
-          <label for="Description">Description</label>
-          <textarea id="Description" name="Description" required></textarea>
+            <label for="Description">Description</label>
+            <textarea id="Description" name="Description" required></textarea>
 
-          <label for="PhotoProof">Photo Proof</label>
-          <input type="file" id="PhotoProof" name="PhotoProof" accept="image/*" required>
+            <label for="PhotoProof">Photo Proof (Optional)</label>
+            <input type="file" id="PhotoProof" name="PhotoProof">
 
-          <div class="btn-row">
-            <a href="{% url 'complainerdashboard' %}" class="back-link">← Back to Dashboard</a>
-            <button type="submit" name="submit_complaint" class="submit-btn">Submit Complaint</button>
-          </div>
-        </form>
+            <div class="btn-row">
+              <a href="{% url 'complainerdashboard' %}" class="back-link">← Back to Dashboard</a>
+              <button type="submit" name="submit_complaint" class="submit-btn">Submit Complaint</button>
+            </div>
+          </form>
+        </div>
       </div>
-    </div>
-  </div>
 
 <!-- Sidebar Toggle Script -->
 <script>

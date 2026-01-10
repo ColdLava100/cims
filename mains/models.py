@@ -25,7 +25,7 @@ class Complaint(models.Model):
     ISN = models.CharField(max_length=100, null=True, blank=True)
     title = models.CharField(max_length=200, null=True, blank=True)
     description = models.TextField(null=True,blank=True)
-    photo_proof = models.ImageField(upload_to='complaint_photos/', null=True, blank=True)
+    photo_proof = models.URLField(max_length=500, null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     verification_status = models.CharField(max_length=8, default="UNVERIFY")
     complaint_status = models.CharField(max_length=20, default="UNRESOLVED")

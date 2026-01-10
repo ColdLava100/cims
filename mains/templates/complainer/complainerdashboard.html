@@ -409,9 +409,9 @@ th:nth-child(8) {
             <td>{{ complaint.description }}</td>          
             <td>
               {% if complaint.photo_proof %}
-              <img src="{{ complaint.photo_proof.url }}" class="proof-img" alt="Proof">
+                <img src="{{ complaint.photo_proof }}" class="proof-img" alt="Proof">
               {% else %}
-              No photo
+                No photo
               {% endif %}
             </td>
             <td>{{ complaint.created_at|date:"d M Y, h:i A" }}</td>

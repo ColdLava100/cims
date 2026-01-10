@@ -16,6 +16,12 @@ from datetime import datetime
 from .models import Inventory
 from django.db.models import Q
 from django.contrib.messages import get_messages
+import os
+from supabase import create_client, Client
+
+url: str = "https://mkazclemjfffahwutnov.supabase.co"
+key: str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1rYXpjbGVtamZmZmFod3V0bm92Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgwMTMwOTEsImV4cCI6MjA4MzU4OTA5MX0.5G7ZfoywZ5XY4EKAPsREht4GFB-d2mvEya7flrVfTyE"
+supabase: Client = create_client(url, key)
 
 
 
@@ -1143,38 +1149,75 @@ def adminlogout(request):
 
 
 def newinventorycomplaint(request):
+    # Ensure complainer is logged in
+    if 'complainer_id' not in request.session:
+        return redirect('complainer')
+
     if request.method == 'POST' and 'submit_complaint' in request.POST:
         complainer_id = request.session.get('complainer_id')
-        complainer = Complainer.objects.get(complainerid=complainer_id)
+        
+        try:
+            complainer = Complainer.objects.get(complainerid=complainer_id)
+        except Complainer.DoesNotExist:
+            messages.error(request, "User session invalid. Please log in again.")
+            return redirect('complainer')
 
+        # Generate unique ID and collect form data
         complaint_id = "C" + get_random_string(length=6).upper()
         ISN = request.POST.get('ISN')
         title = request.POST.get('Title')
         description = request.POST.get('Description')
         photo_proof = request.FILES.get('PhotoProof')
 
-
-        # Debugging help
-        print(f"ISN={ISN}, title={title}, description={description}, photo={photo_proof}")
-
+        # Validate required text fields
         if not (ISN and title and description):
-            messages.error(request, "Please fill in all required fields.")
+            messages.error(request, "Please fill in all required fields (ISN, Title, Description).")
             return redirect('newinventorycomplaint')
 
+        photo_url = None
+        
+        # --- Supabase Storage Logic ---
+        if photo_proof:
+            try:
+                # 1. Reset file pointer to prevent uploading 0 bytes
+                photo_proof.seek(0)
+                
+                # 2. Prepare file metadata
+                file_ext = os.path.splitext(photo_proof.name)[1]
+                # Store in a subfolder 'complaints/' for organization
+                file_path = f"complaints/{complaint_id}{file_ext}"
+                
+                # 3. Upload to the 'complaint_photos' bucket
+                # IMPORTANT: Ensure bucket is PUBLIC and has INSERT policies enabled
+                file_data = photo_proof.read()
+                supabase.storage.from_('complaint_photos').upload(
+                    path=file_path,
+                    file=file_data,
+                    file_options={"content-type": photo_proof.content_type}
+                )
+                
+                # 4. Retrieve the Public URL
+                photo_url = supabase.storage.from_('complaint_photos').get_public_url(file_path)
+                
+            except Exception as e:
+                # Log the error for debugging
+                print(f"Supabase Upload Error: {e}")
+                messages.warning(request, "Complaint saved, but image upload failed.")
+
+        # Save record to Database with the URL string
         Complaint.objects.create(
             complaintID=complaint_id,
             complainer=complainer,
             ISN=ISN,
             title=title,
             description=description,
-            photo_proof=photo_proof
+            photo_proof=photo_url  # Stores the HTTPS link from Supabase
         )
 
-        messages.success(request, "Complaint submitted successfully!")
+        messages.success(request, "✅ Complaint submitted successfully!")
         return redirect('complainerdashboard')
 
     return render(request, 'complainer/c1newinventorycomplaint.html')
-
 
 
 def trackcomplaintstatus(request):

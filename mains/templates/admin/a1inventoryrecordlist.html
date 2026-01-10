@@ -381,22 +381,21 @@ button[disabled],
   <div class="layout">
 
     <!-- ====== Sidebar ====== -->
-    <nav class="sidebar" id="sidebar">
+  <nav class="sidebar" id="sidebar">
       <button class="hamburger" onclick="toggleSidebar()">☰</button>
-
 
       <form action="{% url 'inventoryrecordlist' %}" method="POST">
         {% csrf_token %}
-        <button type="submit" disabled>
-          <img src="{% static 'images/admin_inventorylist_icon.png' %}" alt="Manage Inventory Equipment">
-          <span>Inventory Record  <br>List</span>
+        <button type="submit" {% if request.path == '/cims/admin/inventoryrecordlist/' %}disabled{% endif %}>
+          <img src="{% static 'images/admin_inventorylist_icon.png' %}" alt="Icon">
+          <span>Inventory Record <br>List</span>
         </button>
       </form>      
 
       <form action="{% url 'inventorycomplaintlist' %}" method="POST">
         {% csrf_token %}
         <button type="submit">
-          <img src="{% static 'images/admin_complainerlist_icon.png' %}" alt="View Inventory Complaint">
+          <img src="{% static 'images/admin_complainerlist_icon.png' %}" alt="Icon">
           <span>Inventory Complaint <br> List</span>
         </button>
       </form> 
@@ -404,19 +403,17 @@ button[disabled],
       <form action="{% url 'inventorysupplierlist' %}" method="POST">
         {% csrf_token %}
         <button type="submit">
-          <img src="{% static 'images/admin_supplierlist_icon.png' %}" alt="Update Complaint Report">
+          <img src="{% static 'images/admin_supplierlist_icon.png' %}" alt="Icon">
           <span>Inventory Supplier <br> List</span>
         </button>
       </form> 
 
       <form action="{% url 'manage_users' %}" method="GET">
-        {% csrf_token %}
         <button type="submit">
-            <img src="{% static 'images/staff_manageuser_icon.png' %}" alt="Manage Users">
-            <span>Manage Users <br> & Registration</span>
+          <img src="{% static 'images/staff_manageuser_icon.png' %}" alt="Icon">
+          <span>Manage Users <br> & Registration</span>
         </button>
       </form>
-
     </nav>
 
 
