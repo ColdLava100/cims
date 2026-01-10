@@ -16,6 +16,6 @@ with funcitonality chnges for ease of use.
 
         3.1.2 Make user profile for user : Complainer, Staff, Admin (Dynamic Page).
 
-4. Database Migration from Local Supabase to Live/Cloud Supabase
+4. Database Migration from Local Supabase to Live/Cloud Supabase {Resolved}
     4.1 To allow Fini and Aisy to add dummy relevant data to Database.
     4.2 To test funcitonality and UI consistency.

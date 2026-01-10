@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage User Details | CIMS</title>
+  {% load static %}
+  <link rel="icon" type="image/png" href="{% static 'logo/favicon.png' %}">
+  <style>
+    /* ====== Global (Synced with staffdashboard/s1manageusers) ====== */
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f9;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ====== Header (Synced) ====== */
+    .header {
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+      position: sticky;
+      top: 0;
+    }
+
+    .header-left img { width: 120px; height: auto; }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 280px;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .user-info { text-align: right; font-size: 14px; color: #333; min-width: 160px; }
+    .user-info p { margin: 0; line-height: 1.2; }
+    .user-info form { margin-top: 6px; }
+
+    .logout-btn {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background-color 0.2s;
+    }
+
+    .profile-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #007bff;
+      flex-shrink: 0;
+    }
+
+    /* ====== Layout ====== */
+    .layout { display: flex; flex: 1; overflow: hidden; }
+
+    /* ====== Sidebar (Synced) ====== */
+    .sidebar {
+      background: #0084ff;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: white;
+      width: 220px;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: width 0.3s ease, padding 0.3s ease;
+      overflow: hidden;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar.collapsed { width: 60px; padding: 20px 5px; align-items: center; }
+    .sidebar form { width: 100%; }
+    .sidebar button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 15px;
+      padding: 10px 12px;
+      text-align: left;
+      width: 100%;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s, padding 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .sidebar button img { width: 24px; height: 24px; object-fit: contain; filter: brightness(0) invert(1); flex-shrink: 0; }
+    .sidebar button:hover { background-color: rgba(255, 255, 255, 0.15); }
+    .sidebar.collapsed button { justify-content: center; padding: 10px; }
+    .sidebar.collapsed button span { display: none; }
+
+    .hamburger {
+      font-size: 20px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      margin-bottom: 15px;
+      align-self: flex-end;
+    }
+
+    /* ====== Main Content ====== */
+    .main-content {
+      flex: 1;
+      margin-left: 220px;
+      padding: 40px 20px;
+      background-color: #f4f6f9;
+      transition: margin-left 0.3s ease;
+    }
+
+    .sidebar.collapsed ~ .main-content { margin-left: 60px; }
+
+    /* ====== Detail Card Styles ====== */
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .info-row { margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .info-label { font-weight: bold; color: #007bff; display: block; font-size: 12px; text-transform: uppercase; }
+    
+    .reset-box { 
+      background: #fff3cd; 
+      padding: 20px; 
+      border-radius: 8px; 
+      border-left: 5px solid #ffc107; 
+      margin-top: 30px; 
+    }
+
+    .danger-box { 
+      margin-top: 30px; 
+      padding: 20px; 
+      border: 1px solid #dc3545; 
+      border-radius: 8px; 
+      background: #fff5f5; 
+    }
+
+    .btn-reset { background-color: #ffc107; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; color: #333; }
+    .btn-danger { background: #dc3545; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .back-link { display: inline-block; margin-top: 20px; color: #007bff; text-decoration: none; font-weight: 500; }
+    .back-link:hover { text-decoration: underline; }
+
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <img src="{% static 'logo/logo-kpm.png' %}" alt="CIMS Logo">
+    </div>
+    <div class="header-right">
+      <div class="user-info">
+        <p><strong>{{ staff_name }}</strong></p>
+        <p>{{ staff_email }}</p>
+        <form action="{% url 'stafflogout' %}" method="POST">
+          {% csrf_token %}
+          <button type="submit" class="logout-btn">Logout</button>
+        </form>
+      </div>
+      <div class="profile-icon">{{ staff_name|first|upper }}</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+      <form action="{% url 'manageinventoryequipment' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">
+          <img src="{% static 'images/staff_manageinventory_icon.png' %}" alt="Manage Inventory Equipment">
+          <span>Manage Inventory <br>Equipment</span>
+        </button>
+      </form>      
+
+      <form action="{% url 'viewinventorycomplaint' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">
+          <img src="{% static 'images/staff_viewinventory_icon.png' %}" alt="View Inventory Complaint">
+          <span>View Inventory <br> Complaint</span>
+        </button>
+      </form> 
+
+      <form action="{% url 'updatecomplaintreport' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">
+          <img src="{% static 'images/staff_updatecomplaint_icon.png' %}" alt="Update Complaint Report">
+          <span>Update Complaint <br> Report</span>
+        </button>
+      </form> 
+
+      <form action="{% url 'managesupplierdetail' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">
+          <img src="{% static 'images/staff_supplierdetail_icon.png' %}" alt="Manage Supplier">
+          <span>Manage Supplier <br> Detail</span>
+        </button>
+      </form> 
+
+      <form action="{% url 'manage_users' %}" method="GET">
+        <button type="submit" style="background: rgba(255,255,255,0.2);">
+          <img src="{% static 'images/staff_manageuser_icon.png' %}" alt="Manage Users">
+          <span>Manage Users <br> & Registration</span>
+        </button>
+      </form>
+    </nav>
+
+    <main class="main-content">
+      <div class="card">
+        <h2 style="margin-top:0; text-align: left;">User Profile Management</h2>
+        <p style="color: #666; margin-bottom: 25px;">Editing account for: <span style="font-weight: bold; color: #007bff;">{{ role|upper }}</span></p>
+        
+        <div class="info-row">
+          <span class="info-label">Full Name</span>
+          <span style="font-size: 1.1em;">{{ display_name }}</span>
+        </div>
+        
+        <div class="info-row">
+          <span class="info-label">Identification (ID/Email/NRIC)</span>
+          <span style="font-size: 1.1em;">{{ display_id }}</span>
+        </div>
+
+        <div class="reset-box">
+          <h4 style="margin:0 0 10px 0;">Password Recovery</h4>
+          <p style="font-size: 14px; margin-bottom: 15px;">Resetting the password will set it back to the default system password: <strong>password</strong>.</p>
+          
+          <form method="POST">
+            {% csrf_token %}
+            <button type="submit" name="reset_password" class="btn-reset">
+              Reset to Default Password
+            </button>
+          </form>
+        </div>
+
+        <div class="danger-box">
+          <h4 style="color: #dc3545; margin: 0 0 10px 0;">🔴 Danger Zone</h4>
+          <p style="font-size: 13px; margin-bottom: 15px;">This action cannot be undone. All user data will be removed permanently.</p>
+          
+          <form method="POST" onsubmit="return confirm('Are you sure you want to PERMANENTLY delete this account?');">
+            {% csrf_token %}
+            <button type="submit" name="delete_user" class="btn-danger">
+              Delete Account Permanently
+            </button>
+          </form>
+        </div>
+
+        <a href="{% url 'manage_users' %}" class="back-link">← Return to User List</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+      localStorage.setItem('staff_sidebar_state', sidebar.classList.contains('collapsed') ? 'collapsed' : 'expanded');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const sidebar = document.getElementById('sidebar');
+      const saved = localStorage.getItem('staff_sidebar_state');
+      if (saved === 'collapsed') sidebar.classList.add('collapsed');
+    });
+  </script>
+</body>
+</html>

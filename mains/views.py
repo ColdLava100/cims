@@ -1259,3 +1259,55 @@ def manage_users(request):
         'all_complainers': Complainer.objects.all(),
     }
     return render(request, 's1manageusers.html', context)
+
+def user_detail(request, role, user_id):
+    # Check if the user is a staff member before allowing access
+    if not request.session.get('staff_email'):
+        return redirect('stafflogin')
+
+    user_data = None
+    
+    # 3.1.1 Pull data from user account
+    if role == 'staff':
+        user_data = get_object_or_404(Staff, staffemail=user_id)
+        display_id = user_data.staffemail
+        display_name = user_data.staffname
+    elif role == 'admin':
+        user_data = get_object_or_404(Admin, adminNRIC=user_id)
+        display_id = user_data.adminNRIC
+        display_name = user_data.adminname
+    elif role == 'complainer':
+        user_data = get_object_or_404(Complainer, complainerid=user_id)
+        display_id = user_data.complainerid
+        display_name = user_data.complainername
+
+    # Handle POST actions (Reset or Delete)
+    if request.method == 'POST':
+        # 3.1 Password Reset Logic
+        if 'reset_password' in request.POST:
+            default_pwd = make_password("password")
+            if role == 'staff':
+                user_data.staffpassword = default_pwd
+            elif role == 'admin':
+                user_data.adminpassword = default_pwd
+            elif role == 'complainer':
+                user_data.complainerpassword = default_pwd
+            
+            user_data.save()
+            messages.success(request, f"Password for {display_name} reset to 'password'.")
+            return redirect('manage_users')
+
+        # 2.1.1 & 2.2.1 Delete Account Logic (CRUD)
+        elif 'delete_user' in request.POST:
+            user_data.delete()
+            messages.warning(request, f"Account for {display_name} has been permanently deleted.")
+            return redirect('manage_users')
+
+    return render(request, 'staff/subfunction/s1subuserdetail.html', {
+        'role': role,
+        'user_data': user_data,
+        'display_id': display_id,
+        'display_name': display_name,
+        'staff_name': request.session.get('staff_name'),
+        'staff_email': request.session.get('staff_email'),
+    })

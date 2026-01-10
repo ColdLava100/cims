@@ -416,6 +416,13 @@ button[disabled],
           <span>Manage Supplier <br> Detail</span>
         </button>
       </form> 
+
+      <form action="{% url 'manage_users' %}" method="GET">
+        <button type="submit">
+          <img src="{% static 'images/staff_manageuser_icon.png' %}" alt="Manage Users">
+          <span>Manage Users <br> & Registration</span>
+        </button>
+      </form>
     </nav>
 
 <body>

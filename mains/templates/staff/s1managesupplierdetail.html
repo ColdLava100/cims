@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -5,7 +6,7 @@
   {% load static %}
   <link rel="icon" type="image/png" href="{% static 'logo/favicon.png' %}">
   <style>
-    /* ====== Global ====== */
+    /* ====== Global (Synced with staffdashboard) ====== */
     body {
       font-family: "Segoe UI", Arial, sans-serif;
       margin: 0;
@@ -16,7 +17,7 @@
       min-height: 100vh;
     }
 
-    /* ====== Header ====== */
+    /* ====== Header (Synced with staffdashboard) ====== */
     .header {
       background-color: #ffffff;
       display: flex;
@@ -43,165 +44,134 @@
       flex-shrink: 0;
     }
 
-  .user-info {
-    text-align: right;
-    font-size: 14px;
-    color: #333;
-    min-width: 160px; /* ✅ fixed width so name/id doesn’t shift */
-  }
+    .user-info {
+      text-align: right;
+      font-size: 14px;
+      color: #333;
+      min-width: 160px;
+    }
 
-  .user-info p {
-    margin: 0;
-    line-height: 1.2;
-  }
+    .user-info p {
+      margin: 0;
+      line-height: 1.2;
+    }
 
-  .user-info form {
-    margin-top: 6px;
-  }
+    .user-info form {
+      margin-top: 6px;
+    }
 
-  .logout-btn {
-    background-color: #dc3545;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 6px 12px;
-    cursor: pointer;
-    font-size: 13px;
-    transition: background-color 0.2s;
-    white-space: nowrap;
-  }
+    .logout-btn {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background-color 0.2s;
+      white-space: nowrap;
+    }
 
-  .logout-btn:hover {
-    background-color: #c82333;
-  }
+    .logout-btn:hover {
+      background-color: #c82333;
+    }
 
-  .profile-icon {
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    background-color: #e9ecef;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    color: #007bff;
-    flex-shrink: 0;
-  }
+    .profile-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #007bff;
+      flex-shrink: 0;
+    }
 
-  /* Layout after header */
-  .layout {
-    display: flex;
-    flex: 1;
-    overflow: hidden;
-  }
+    /* ====== Layout ====== */
+    .layout {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
 
+    /* ====== Sidebar (Synced with staffdashboard) ====== */
+    .sidebar {
+      background: #0084ff;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: white;
+      width: 220px;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: width 0.3s ease, padding 0.3s ease;
+      overflow: hidden;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    }
 
-/* Sidebar */
-.sidebar {
-  background: #0084ff;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: white;
-  width: 220px;
-  padding: 20px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  transition: width 0.3s ease, padding 0.3s ease;
-  overflow: hidden;
-  border-right: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
-}
+    .sidebar.collapsed {
+      width: 60px;
+      padding: 20px 5px;
+      align-items: center;
+    }
 
-.sidebar.collapsed {
-  width: 60px;
-  padding: 20px 5px;
-  align-items: center;
-}
+    .sidebar form {
+      width: 100%;
+    }
 
-.sidebar form {
-  width: 100%;
-}
+    .sidebar button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 15px;
+      padding: 10px 12px;
+      text-align: left;
+      width: 100%;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s, padding 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      white-space: nowrap;
+    }
 
+    .sidebar button img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
 
-.sidebar button {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 15px;
-  padding: 10px 12px;
-  text-align: left;
-  width: 100%;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.2s, padding 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-  white-space: nowrap;
-}
+    .sidebar button:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
 
-/* Keep icon and text perfectly aligned vertically */
-.sidebar button img {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-  flex-shrink: 0;
-  margin-top: 1px; /* subtle tweak for perfect optical alignment */
-  transition: transform 0.2s;
-}
+    .sidebar.collapsed button {
+      justify-content: center;
+      padding: 10px;
+    }
 
-.sidebar button:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.15);
-}
+    .sidebar.collapsed button span {
+      display: none;
+    }
 
-.sidebar button:hover img {
-  transform: translateY(-2px) scale(1.05);
-  filter: brightness(1.15) invert(1) drop-shadow(0 0 6px rgba(255,255,255,0.7));
-}
-
-
-/* When collapsed, center only the icon */
-.sidebar.collapsed button {
-  justify-content: center;
-  padding: 10px;
-}
-
-.sidebar.collapsed button span {
-  display: none;
-}
-
-.sidebar.collapsed button img {
-  margin: 0;
-}
-
-
-.hamburger {
-  font-size: 20px;
-  background: none;
-  border: none;
-  color: white;
-  cursor: pointer;
-  margin-bottom: 15px;
-  align-self: flex-end;
-}
-
-/* Disabled state */
-button[disabled],
-.submit-btn[disabled] {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-  /* Disabled complaint nav button */
-  button:disabled {
-    background-color: rgba(255, 255, 255, 0.3);
-    color: rgba(255, 255, 255, 0.8);
-    cursor: not-allowed;
-  }
+    .hamburger {
+      font-size: 20px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      margin-bottom: 15px;
+      align-self: flex-end;
+    }
 
     /* ====== Main Content ====== */
     .main-content {
@@ -232,7 +202,7 @@ button[disabled],
       margin: auto;
     }
 
-    /* ====== Table ====== */
+    /* ====== Table Styles ====== */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -262,101 +232,42 @@ button[disabled],
     }
 
     /* Buttons inside content */
-    .main-content button {
+    .submit-btn {
       background-color: #007bff;
-      color: white;
       border: none;
-      border-radius: 6px;
+      color: white;
       padding: 10px 16px;
+      border-radius: 6px;
       cursor: pointer;
       font-size: 15px;
-      margin: 8px 0;
       transition: background-color 0.2s;
     }
 
-    .main-content button:hover {
+    .submit-btn:hover {
       background-color: #0056b3;
     }
 
-/* ====== Manage Supplier Page Styles ====== */
-.search-form {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
-}
+    /* ====== Search Form ====== */
+    .search-form-container {
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      gap: 15px; 
+      width: 100%; 
+      max-width: 800px; 
+      margin: auto;
+    }
 
-.search-form input {
-  padding: 8px 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  width: 250px;
-  font-size: 14px;
-}
-
-.search-form button {
-  padding: 8px 14px;
-  border: none;
-  border-radius: 6px;
-  background-color: #007bff;
-  color: white;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.search-form button:hover {
-  background-color: #0056b3;
-}
-
-.clear-link {
-  color: #007bff;
-  text-decoration: none;
-  font-size: 14px;
-  margin-left: 6px;
-}
-
-.clear-link:hover {
-  text-decoration: underline;
-}
-
-.btn-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 25px;
-}
-
-.back-link {
-  color: #007bff;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-
-.submit-btn {
-  background-color: #007bff;
-  border: none;
-  color: white;
-  padding: 10px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 15px;
-  transition: background-color 0.2s;
-}
-
-.submit-btn:hover {
-  background-color: #0056b3;
-}
-
+    .search-form-container input {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      width: 250px;
+    }
 
   </style>
 </head>
 <body>
-  <!-- ====== Header ====== -->
   <header class="header">
     <div class="header-left">
       <img src="{% static 'logo/logo-kpm.png' %}" alt="CIMS Logo">
@@ -374,26 +285,22 @@ button[disabled],
     </div>
   </header>
 
-  <!-- ====== Layout wrapper ====== -->
   <div class="layout">
-
-    <!-- ====== Sidebar ====== -->
     <nav class="sidebar" id="sidebar">
       <button class="hamburger" onclick="toggleSidebar()">☰</button>
-
 
       <form action="{% url 'manageinventoryequipment' %}" method="POST">
         {% csrf_token %}
         <button type="submit">
-          <img src="{% static 'images/staff_manageinventory_icon.png' %}" alt="Manage Inventory Equipment">
-          <span>Manage Inventory  <br>Equipment</span>
+          <img src="{% static 'images/staff_manageinventory_icon.png' %}" alt="Manage Inventory">
+          <span>Manage Inventory <br>Equipment</span>
         </button>
       </form>      
 
       <form action="{% url 'viewinventorycomplaint' %}" method="POST">
         {% csrf_token %}
         <button type="submit">
-          <img src="{% static 'images/staff_viewinventory_icon.png' %}" alt="View Inventory Complaint">
+          <img src="{% static 'images/staff_viewinventory_icon.png' %}" alt="View Complaints">
           <span>View Inventory <br> Complaint</span>
         </button>
       </form> 
@@ -401,80 +308,65 @@ button[disabled],
       <form action="{% url 'updatecomplaintreport' %}" method="POST">
         {% csrf_token %}
         <button type="submit">
-          <img src="{% static 'images/staff_updatecomplaint_icon.png' %}" alt="Update Complaint Report">
+          <img src="{% static 'images/staff_updatecomplaint_icon.png' %}" alt="Update Reports">
           <span>Update Complaint <br> Report</span>
         </button>
       </form> 
 
-
       <form action="{% url 'managesupplierdetail' %}" method="POST">
         {% csrf_token %}
-        <button type="submit" disabled>
-          <img src="{% static 'images/staff_supplierdetail_icon.png' %}" alt="Update Complaint Report">
+        <button type="submit" style="background: rgba(255,255,255,0.2);">
+          <img src="{% static 'images/staff_supplierdetail_icon.png' %}" alt="Manage Supplier">
           <span>Manage Supplier <br> Detail</span>
         </button>
       </form> 
+
+      <form action="{% url 'manage_users' %}" method="GET">
+        <button type="submit">
+          <img src="{% static 'images/staff_manageuser_icon.png' %}" alt="Manage Users">
+          <span>Manage Users <br> & Registration</span>
+        </button>
+      </form>
     </nav>
 
-    <!-- ====== Main Content ====== -->
     <main class="main-content">
-      <div class="card" role="region" aria-label="Manage Supplier Detail">
+      <div class="card">
         <h2>Manage Supplier Detail</h2>
 
-    <!-- 🔍 Search + Add New Supplier Row -->
-    <div class="search-form" style="display: flex; justify-content: center; align-items: center; gap: 15px; width: 100%; max-width: 800px; margin: auto;">
-      
-      <!-- Search Form -->
-      <form method="get" action="{% url 'managesupplierdetail' %}" style="display: flex; gap: 8px; align-items: center;">
-        <input 
-          type="text" 
-          name="q" 
-          placeholder="Search by Supplier ID" 
-          value="{{ query|default:'' }}" 
-        >
-        <button type="submit">Search</button>
-    {% if query %}
-      <button type="button" class="submit-btn" onclick="window.location.href='{% url 'managesupplierdetail' %}'">Clear</button>
-    {% endif %}
-  </form>
+        <div class="search-form-container">
+          
+          <form method="get" action="{% url 'managesupplierdetail' %}" style="display: flex; gap: 8px; align-items: center;">
+            <input type="text" name="q" placeholder="Search by Supplier ID" value="{{ query|default:'' }}">
+            <button type="submit" class="submit-btn">Search</button>
+            {% if query %}
+              <button type="button" class="submit-btn" onclick="window.location.href='{% url 'managesupplierdetail' %}'">Clear</button>
+            {% endif %}
+          </form> <form action="{% url 'addnewsupplier' %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="submit-btn">Add New Supplier</button>
+          </form>
+        </div>
 
-      <!-- Add New Supplier Button -->
-      <form action="{% url 'addnewsupplier' %}" method="POST">
-        {% csrf_token %}
-        <button type="submit" class="submit-btn">Add New Supplier</button>
-      </form>
-
-    </div>
-
-
-
-        <!-- 📋 Supplier Table -->
         {% if suppliers %}
           <table>
             <thead>
               <tr>
                 <th>Supplier ID</th>
                 <th>Supplier Name</th>
-                <th>Action</th>
+                <th style="text-align: center;">Action</th>
               </tr>
             </thead>
             <tbody>
               {% for supplier in suppliers %}
-                {% if supplier.SupplierID %}
                 <tr>
                   <td>{{ supplier.SupplierID }}</td>
                   <td>{{ supplier.SupplierName }}</td>
                   <td style="text-align: center;">
                     <form action="{% url 'viewsupplierdetail' supplier.SupplierID %}" method="get" style="display:inline;">
-                      <button type="submit">View</button>
+                      <button type="submit" class="submit-btn" style="padding: 6px 12px; font-size: 13px;">View</button>
                     </form>
                   </td>
                 </tr>
-                {% else %}
-                <tr>
-                  <td colspan="3" style="color:red;">⚠ Invalid supplier (missing ID)</td>
-                </tr>
-                {% endif %}
               {% endfor %}
             </tbody>
           </table>
@@ -482,59 +374,26 @@ button[disabled],
           <p style="text-align:center; margin-top:15px;">No suppliers found.</p>
         {% endif %}
 
-
-    <div style="text-align:center; margin-top:20px;">
-      <button type="button" class="submit-btn" onclick="window.location.href='{% url 'staffdashboard' %}'">← Back to Dashboard</button>
-    </div>
+        <div style="text-align:center; margin-top:20px;">
+          <button type="button" class="submit-btn" onclick="window.location.href='{% url 'staffdashboard' %}'">← Back to Dashboard</button>
+        </div>
       </div>
     </main>
+  </div>
 
-  </div> <!-- End layout -->
-
-<script>
-  // Robust sidebar toggle + remember state
-  document.addEventListener('DOMContentLoaded', () => {
-    const sidebar = document.getElementById('sidebar');
-
-    // Safety: if sidebar missing, do nothing
-    if (!sidebar) return;
-
-    // Restore saved state
-    try {
-      const saved = localStorage.getItem('staff_sidebar_state'); // key specific to staff sidebar
-      if (saved === 'collapsed') sidebar.classList.add('collapsed');
-      else sidebar.classList.remove('collapsed');
-    } catch (e) {
-      console.warn('Could not read sidebar state from localStorage', e);
-    }
-
-    // If your HTML uses an inline onclick="toggleSidebar()", keep it.
-    // We also expose a global function so inline calls work (and other templates that use it continue to work).
-    window.toggleSidebar = function () {
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
       sidebar.classList.toggle('collapsed');
-      // persist
-      try {
-        if (sidebar.classList.contains('collapsed')) {
-          localStorage.setItem('staff_sidebar_state', 'collapsed');
-        } else {
-          localStorage.setItem('staff_sidebar_state', 'expanded');
-        }
-      } catch (e) {
-        console.warn('Could not save sidebar state', e);
-      }
-    };
-
-    // Optional: if you prefer event-listener style (no inline onclick), attach it safely to the first .hamburger in #sidebar
-    const hamburger = sidebar.querySelector('.hamburger');
-    if (hamburger) {
-      // Avoid adding duplicate listeners if your HTML already calls toggleSidebar inline.
-      // We'll add a listener only if the element has no inline onclick attribute.
-      const hasInline = hamburger.getAttribute('onclick');
-      if (!hasInline) {
-        hamburger.addEventListener('click', window.toggleSidebar);
-      }
+      localStorage.setItem('staff_sidebar_state', sidebar.classList.contains('collapsed') ? 'collapsed' : 'expanded');
     }
-  });
-</script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar) return;
+      const saved = localStorage.getItem('staff_sidebar_state');
+      if (saved === 'collapsed') sidebar.classList.add('collapsed');
+    });
+  </script>
 </body>
 </html>
