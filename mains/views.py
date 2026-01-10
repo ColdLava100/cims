@@ -201,7 +201,7 @@ def staffdashboard(request):
         'latest_inventories': latest_inventories,
         'latest_complaints': latest_complaints,
     }
-    return render(request, 'staffdashboard.html', context)
+    return render(request, 'staff/staffdashboard.html', context)
 
 
 
@@ -226,7 +226,7 @@ def manageinventoryequipment(request):
         'query': query,  # Pass the search term back to template
     }
 
-    return render(request, 's1manageinventoryequipment.html', context)
+    return render(request, 'staff/s1manageinventoryequipment.html', context)
 
 def viewinventory(request, ISN):
     # Check if staff is logged in
@@ -245,7 +245,7 @@ def viewinventory(request, ISN):
         'staff_email': staff_email,
         'staff_name': staff_name,
     }
-    return render(request, 's1subviewinventory.html', context)
+    return render(request, 'staff/subfunction/s1subviewinventory.html', context)
 
 # Update inventory view
 def updateinventory(request, ISN):
@@ -270,7 +270,7 @@ def updateinventory(request, ISN):
             return redirect("viewinventorydetail", ISN=inventory.ISN)
 
 
-    return render(request, "s1subupdateinventory.html", {
+    return render(request, "staff/subfunction/s1subupdateinventory.html", {
         "inventory": inventory,
         "staff_name": staff_name,
         "staff_email": staff_email,
@@ -333,7 +333,7 @@ def addnewinventory(request):
         'staff_email': staff_email,
         'suppliers': suppliers,
     }
-    return render(request, 's1subaddnewinventory.html', context)
+    return render(request, 'staff/subfunction/s1subaddnewinventory.html', context)
 
 
 def viewinventorycomplaint(request):
@@ -369,7 +369,7 @@ def viewinventorycomplaint(request):
         'search_query': search_query,
         'status_filter': status_filter,
     }
-    return render(request, 'S1viewinventorycomplaint.html', context)
+    return render(request, 'staff/S1viewinventorycomplaint.html', context)
 
 
 
@@ -400,7 +400,7 @@ def viewcomplaintdetail(request, complaint_id):
         'staff_email': staff_email,
         'complaint': complaint,
     }
-    return render(request, 's1subviewcomplaintdetail.html', context)
+    return render(request, 'staff/subfunction/s1subviewcomplaintdetail.html', context)
 
 
 def updatecomplaintreport(request):
@@ -427,7 +427,7 @@ def updatecomplaintreport(request):
         'staff_email': staff_email,
         'complaints': complaints,
     }
-    return render(request, 's1updatecomplaintreport.html', context)
+    return render(request, 'staff/s1updatecomplaintreport.html', context)
 
 
 def updatecomplaintstatus(request, complaint_id):
@@ -451,7 +451,7 @@ def updatecomplaintstatus(request, complaint_id):
         'staff_email': staff_email,
         'complaint': complaint,
     }
-    return render(request, 's1subupdatecomplaintstatus.html', context)
+    return render(request, 'staff/subfunction/s1subupdatecomplaintstatus.html', context)
 
 
 def managesupplierdetail(request):
@@ -479,7 +479,7 @@ def managesupplierdetail(request):
         'query': query,  # send search term back to template
     }
 
-    return render(request, 's1managesupplierdetail.html', context)
+    return render(request, 'staff/s1managesupplierdetail.html', context)
 
 def viewsupplierdetail(request, supplier_id):
     if 'staff_email' not in request.session:
@@ -495,7 +495,7 @@ def viewsupplierdetail(request, supplier_id):
         'staff_email': staff_email,
         'supplier': supplier,
     }
-    return render(request, 'S1subviewsupplierdetail.html', context)
+    return render(request, 'staff/subfunction/s1subviewsupplierdetail.html', context)
 
  
 def addnewsupplier(request):
@@ -535,7 +535,7 @@ def addnewsupplier(request):
         'staff_name': staff_name,
         'staff_email': staff_email,
     }
-    return render(request, 's1subaddnewsupplier.html', context)
+    return render(request, 'staff/subfunction/s1subaddnewsupplier.html', context)
 
 def updatesupplier(request, supplier_id):
     if 'staff_email' not in request.session:
@@ -561,7 +561,7 @@ def updatesupplier(request, supplier_id):
         "staff_name": staff_name,
         "staff_email": staff_email,
     }
-    return render(request, "S1subupdatesupplier.html", context)
+    return render(request, "staff/subfunction/S1subupdatesupplier.html", context)
 
 
 
@@ -629,7 +629,7 @@ def admindashboard(request):
         'latest_suppliers' : latest_suppliers
     }
 
-    return render(request, 'admindashboard.html', context)
+    return render(request, 'admin/admindashboard.html', context)
 
 
 def inventoryrecordlist(request):
@@ -655,7 +655,7 @@ def inventoryrecordlist(request):
         'query': query,  # pass the search term back to the template
     }
 
-    return render(request, 'a1inventoryrecordlist.html', context)
+    return render(request, 'admin/a1inventoryrecordlist.html', context)
 
 def inventoryrecordreport(request):
     # Check session for admin login
@@ -766,7 +766,7 @@ def inventoryrecordprint(request):
         'timestamp': datetime.now().strftime('%d %B %Y, %I:%M %p')
     }
 
-    return render(request, 'a1subinventoryrecordprint.html', context)
+    return render(request, 'admin/subfunction/a1subinventoryrecordprint.html', context)
 
 
 
@@ -791,7 +791,7 @@ def inventorydisapprove(request, isn):
 # Inventory detail
 def inventorydetail(request, isn):
     inventory = get_object_or_404(Inventory, ISN=isn)
-    return render(request, 'a1subinventorydetailpage.html', {'inventory': inventory})
+    return render(request, 'admin/subfunction/a1subinventorydetailpage.html', {'inventory': inventory})
 
 def inventorycomplaintlist(request):
     # Check session for admin login
@@ -817,7 +817,7 @@ def inventorycomplaintlist(request):
         'query': query,
     }
 
-    return render(request, 'a1inventorycomplaintlist.html', context)
+    return render(request, 'admin/a1inventorycomplaintlist.html', context)
 
 def complaintrecordreport(request):
     # Ensure admin is logged in
@@ -918,14 +918,14 @@ def complaintrecordprint(request):
         'timestamp': datetime.now().strftime('%d %B %Y, %I:%M %p')
     }
 
-    return render(request, 'a1subcomplaintrecordprint.html', context)
+    return render(request, 'admin/subfunction/a1subcomplaintrecordprint.html', context)
 
 def subcomplaintdetailpage(request, complaintID):
     complaint = get_object_or_404(Complaint, complaintID=complaintID)
     context = {
         'complaint': complaint,
     }
-    return render(request, 'a1subcomplaintdetailpage.html', context)
+    return render(request, 'admin/subfunction/a1subcomplaintdetailpage.html', context)
 
 def inventorysupplierlist(request):
     # Check session for admin login
@@ -959,7 +959,7 @@ def inventorysupplierlist(request):
 
 
 
-    return render(request, 'a1inventorysupplierlist.html', context)
+    return render(request, 'admin/a1inventorysupplierlist.html', context)
 
 def subsupplierdetailpage(request, SupplierID):
     # Ensure admin is logged in
@@ -979,7 +979,7 @@ def subsupplierdetailpage(request, SupplierID):
         'supplier': supplier,
     }
 
-    return render(request, 'a1subsupplierdetailpage.html', context)
+    return render(request, 'admin/subfunction/a1subsupplierdetailpage.html', context)
 
 def supplierrecordreport(request):
     # Ensure admin is logged in
@@ -1081,7 +1081,7 @@ def supplierrecordprint(request):
         'timestamp': datetime.now().strftime('%d %B %Y, %I:%M %p')
     }
 
-    return render(request, 'a1subsupplierrecordprint.html', context)
+    return render(request, 'admin/subfunction/a1subsupplierrecordprint.html', context)
 
 
 def signup(request):
@@ -1121,7 +1121,7 @@ def complainerdashboard(request):
         'complaints': complaints
     }
 
-    return render(request, 'complainerdashboard.html', context)
+    return render(request, 'complainer/complainerdashboard.html', context)
 
 
 def complainerlogout(request):
@@ -1173,7 +1173,7 @@ def newinventorycomplaint(request):
         messages.success(request, "Complaint submitted successfully!")
         return redirect('complainerdashboard')
 
-    return render(request, 'c1newinventorycomplaint.html')
+    return render(request, 'complainer/c1newinventorycomplaint.html')
 
 
 
@@ -1188,7 +1188,7 @@ def trackcomplaintstatus(request):
         except Complaint.DoesNotExist:
             complaint = None
 
-    return render(request, 'c1trackcomplaintstatus.html', {
+    return render(request, 'complainer/c1trackcomplaintstatus.html', {
         'complaint': complaint,
         'query': query,
     })

@@ -1,8 +1,7 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Inventory Record List | CIMS</title>
+  <title>Manage Supplier Detail | CIMS</title>
   {% load static %}
   <link rel="icon" type="image/png" href="{% static 'logo/favicon.png' %}">
   <style>
@@ -97,7 +96,6 @@
   }
 
 
-    /* ====== Sidebar ====== */
 /* Sidebar */
 .sidebar {
   background: #0084ff;
@@ -204,6 +202,7 @@ button[disabled],
     color: rgba(255, 255, 255, 0.8);
     cursor: not-allowed;
   }
+
     /* ====== Main Content ====== */
     .main-content {
       flex: 1;
@@ -224,7 +223,7 @@ button[disabled],
     }
 
     .card {
-      background: #ffffffcc;
+      background: #ffffff;
       backdrop-filter: blur(8px);
       padding: 25px 30px;
       border-radius: 14px;
@@ -364,14 +363,14 @@ button[disabled],
     </div>
     <div class="header-right">
       <div class="user-info">
-        <p><strong>{{ admin_name }}</strong></p>
-        <p>{{ request.session.admin_nric }}</p>
-        <form action="{% url 'adminlogout' %}" method="POST">
+        <p><strong>{{ staff_name }}</strong></p>
+        <p>{{ staff_email }}</p>
+        <form action="{% url 'stafflogout' %}" method="POST">
           {% csrf_token %}
           <button type="submit" class="logout-btn">Logout</button>
         </form>
       </div>
-      <div class="profile-icon">{{ admin_name|first|upper }}</div>
+      <div class="profile-icon">{{ staff_name|first|upper }}</div>
     </div>
   </header>
 
@@ -383,264 +382,114 @@ button[disabled],
       <button class="hamburger" onclick="toggleSidebar()">☰</button>
 
 
-      <form action="{% url 'inventoryrecordlist' %}" method="POST">
+      <form action="{% url 'manageinventoryequipment' %}" method="POST">
         {% csrf_token %}
-        <button type="submit" disabled>
-          <img src="{% static 'images/admin_inventorylist_icon.png' %}" alt="Manage Inventory Equipment">
-          <span>Inventory Record  <br>List</span>
+        <button type="submit">
+          <img src="{% static 'images/staff_manageinventory_icon.png' %}" alt="Manage Inventory Equipment">
+          <span>Manage Inventory  <br>Equipment</span>
         </button>
       </form>      
 
-      <form action="{% url 'inventorycomplaintlist' %}" method="POST">
+      <form action="{% url 'viewinventorycomplaint' %}" method="POST">
         {% csrf_token %}
         <button type="submit">
-          <img src="{% static 'images/admin_complainerlist_icon.png' %}" alt="View Inventory Complaint">
-          <span>Inventory Complaint <br> List</span>
+          <img src="{% static 'images/staff_viewinventory_icon.png' %}" alt="View Inventory Complaint">
+          <span>View Inventory <br> Complaint</span>
         </button>
       </form> 
 
-      <form action="{% url 'inventorysupplierlist' %}" method="POST">
+      <form action="{% url 'updatecomplaintreport' %}" method="POST">
         {% csrf_token %}
         <button type="submit">
-          <img src="{% static 'images/admin_supplierlist_icon.png' %}" alt="Update Complaint Report">
-          <span>Inventory Supplier <br> List</span>
+          <img src="{% static 'images/staff_updatecomplaint_icon.png' %}" alt="Update Complaint Report">
+          <span>Update Complaint <br> Report</span>
         </button>
       </form> 
 
+
+      <form action="{% url 'managesupplierdetail' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit" disabled>
+          <img src="{% static 'images/staff_supplierdetail_icon.png' %}" alt="Update Complaint Report">
+          <span>Manage Supplier <br> Detail</span>
+        </button>
+      </form> 
     </nav>
 
+    <!-- ====== Main Content ====== -->
+    <main class="main-content">
+      <div class="card" role="region" aria-label="Manage Supplier Detail">
+        <h2>Manage Supplier Detail</h2>
 
-<!-- ====== Main Content ====== -->
-<main class="main-content">
-  <div class="card" role="region" aria-label="Inventory Record List">
-    <h2>Inventory Record List</h2>
+    <!-- 🔍 Search + Add New Supplier Row -->
+    <div class="search-form" style="display: flex; justify-content: center; align-items: center; gap: 15px; width: 100%; max-width: 800px; margin: auto;">
+      
+      <!-- Search Form -->
+      <form method="get" action="{% url 'managesupplierdetail' %}" style="display: flex; gap: 8px; align-items: center;">
+        <input 
+          type="text" 
+          name="q" 
+          placeholder="Search by Supplier ID" 
+          value="{{ query|default:'' }}" 
+        >
+        <button type="submit">Search</button>
+    {% if query %}
+      <button type="button" class="submit-btn" onclick="window.location.href='{% url 'managesupplierdetail' %}'">Clear</button>
+    {% endif %}
+  </form>
 
-    <!-- Search + Print Buttons -->
-    <div class="top-controls">
-      <form method="get" action="{% url 'inventoryrecordlist' %}" class="search-form">
-        <input type="text" name="q" placeholder="Search by Inventory Serial Number" value="{{ query|default:'' }}">
-        <button type="submit" class="submit-btn">Search</button>
-        {% if query %}
+      <!-- Add New Supplier Button -->
+      <form action="{% url 'addnewsupplier' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit" class="submit-btn">Add New Supplier</button>
       </form>
-      <form>
-        <button type="button" class="submit-btn clear-btn" onclick="window.location.href='{% url 'inventoryrecordlist' %}'">Clear</button>
+
+    </div>
+
+
+
+        <!-- 📋 Supplier Table -->
+        {% if suppliers %}
+          <table>
+            <thead>
+              <tr>
+                <th>Supplier ID</th>
+                <th>Supplier Name</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for supplier in suppliers %}
+                {% if supplier.SupplierID %}
+                <tr>
+                  <td>{{ supplier.SupplierID }}</td>
+                  <td>{{ supplier.SupplierName }}</td>
+                  <td style="text-align: center;">
+                    <form action="{% url 'viewsupplierdetail' supplier.SupplierID %}" method="get" style="display:inline;">
+                      <button type="submit">View</button>
+                    </form>
+                  </td>
+                </tr>
+                {% else %}
+                <tr>
+                  <td colspan="3" style="color:red;">⚠ Invalid supplier (missing ID)</td>
+                </tr>
+                {% endif %}
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p style="text-align:center; margin-top:15px;">No suppliers found.</p>
         {% endif %}
-      </form>
 
-      <form action="{% url 'inventoryrecordprint' %}" method="get" target="_blank">
-        <button type="submit" class="submit-btn print-btn">Print Complete Report</button>
-      </form>
+
+    <div style="text-align:center; margin-top:20px;">
+      <button type="button" class="submit-btn" onclick="window.location.href='{% url 'staffdashboard' %}'">← Back to Dashboard</button>
     </div>
+      </div>
+    </main>
 
-    <!-- Inventory Table -->
-    <table class="styled-table">
-      <thead>
-        <tr>
-          <th>Inventory Serial Number</th>
-          <th>Status</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for item in inventories %}
-        <tr>
-          <td>{{ item.ISN }}</td>
-          <td class="status-cell">
-            {% if item.admin_verification == "APPROVED" %}
-              <span class="status-approved">APPROVED</span>
-            {% elif item.admin_verification == "DISAPPROVED" %}
-              <span class="status-dissaproved">DISAPPROVED</span>
-            {% else %}
-              ⏳ Pending
-            {% endif %}
-          </td>
-          <td class="action-buttons">
-            <a href="{% url 'inventorydetail' item.ISN %}" class="button view">View</a>
-            <a href="{% url 'inventoryapprove' item.ISN %}" class="button approve">✓</a>
-            <a href="{% url 'inventorydisapprove' item.ISN %}" class="button disapprove">✗</a>
-          </td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="3">No inventory found.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-
-    <!-- Back to Dashboard -->
-    <div class="bottom-controls">
-      <button type="button" class="submit-btn back-btn" onclick="window.location.href='{% url 'admindashboard' %}'">← Back to Dashboard</button>
-    </div>
-  </div>
-</main>
-
-
-<style>
-.card {
-  max-width: 900px;
-  margin: 30px auto;
-  padding: 30px;
-  border-radius: 14px;
-  background: #ffffff;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  text-align: center;
-}
-
-h2 {
-  color: #003366;
-  margin-bottom: 25px;
-  font-size: 22px;
-}
-
-/* Top search + print section */
-.top-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.search-form {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.search-form input {
-  padding: 8px 12px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  font-size: 14px;
-  width: 260px;
-}
-
-/* Buttons */
-.submit-btn {
-  background-color: #007bff;
-  border: none;
-  color: white;
-  padding: 9px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: background-color 0.2s ease;
-}
-
-.submit-btn:hover {
-  background-color: #0056b3;
-}
-
-.print-btn {
-  background-color: #003366;
-}
-
-.print-btn:hover {
-  background-color: #002850;
-}
-
-.clear-btn {
-  background-color: #6c757d;
-}
-
-.clear-btn:hover {
-  background-color: #565e64;
-}
-
-/* Table */
-.styled-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 15px;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.styled-table th,
-.styled-table td {
-  padding: 12px 14px;
-  text-align: center;
-  border-bottom: 1px solid #ddd;
-}
-
-.styled-table th {
-  background-color: #007bff;
-  color: white;
-}
-
-.styled-table tr:nth-child(even) {
-  background-color: #f9f9f9;
-}
-
-.styled-table tr:hover {
-  background-color: #e9f2ff;
-}
-
-.status {
-  font-weight: 600;
-}
-
-/* Action buttons */
-.action-buttons a {
-  display: inline-block;
-  margin: 0 3px;
-  padding: 6px 12px;
-  border-radius: 6px;
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.button.view { background-color: #007bff; }
-.button.approve { background-color: #28a745; }
-.button.disapprove { background-color: #dc3545; }
-
-.button.view:hover { background-color: #0056b3; }
-.button.approve:hover { background-color: #1e7e34; }
-.button.disapprove:hover { background-color: #b02a37; }
-
-/* Back button area */
-.bottom-controls {
-  text-align: center;
-  margin-top: 25px;
-}
-
-.back-btn {
-  background-color: #007bff;
-}
-
-
-.status-approved {
-  background: #d4edda;
-  color: #155724;
-}
-.status-dissaproved {
-  background: #f8d7da;
-  color: #721c24;
-}
-.status-unknown {
-  background: #e2e3e5;
-  color: #383d41;
-}
-
-td.status-cell {
-  text-align: center !important;
-  vertical-align: middle !important;
-}
-
-/* make sure span itself centers nicely */
-td.status-cell span {
-  display: inline-block;
-  text-align: center;
-  padding: 6px 12px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 500;
-  min-width: 90px;
-}
-
-</style>
+  </div> <!-- End layout -->
 
 <script>
   // Robust sidebar toggle + remember state
@@ -687,6 +536,5 @@ td.status-cell span {
     }
   });
 </script>
-
 </body>
 </html>
