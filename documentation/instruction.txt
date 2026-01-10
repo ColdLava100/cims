@@ -1,0 +1,15 @@
+How to start the server (with Supabase integration /Semi Docker Installation)
+
+1. Launch Docker Dekstop
+
+2. Open vsc and run in terminal : "npx supabase start"
+
+3. After supabase is running (verified via vsc terminal), run in terminal : "python manage.py runserver
+
+-------------------------------------------------------------------------
+IP Address & Port
+-------------------------------------------------------------------------
+
+1. Frontend (Fully Functional): http://127.0.0.1:8000/cims
+2. Supabase Studio (Database): http://127.0.0.1:54323/project/default
+
