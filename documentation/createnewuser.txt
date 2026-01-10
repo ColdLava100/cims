@@ -1,0 +1,49 @@
+This documentation store the CLI command line to create new user according to role.
+
+========================================================================
+NEW USER CANNOT BE CREATED DIRECTLY IN SUPABASE (WON'T BE ABLE TO LOGIN)
+========================================================================
+
+1. Open terminal in vsc.
+
+2. run the following command : python manage.py shell
+
+3. Now add according to user role. (Insert line by line, tak boleh serentak)
+
+    3.1 Complainer 
+    from mains.models import Complainer
+    from django.contrib.auth.hashers import make_password
+
+    Complainer.objects.create(
+        complainerid="BCS2311-001",
+        complainername="Ahmad Complainer",
+        complaineremail="ahmad@example.com",
+        complainerpassword=make_password("password")
+    )
+    print("✅ Complainer created successfully")
+
+
+    3.2 Staff
+    from mains.models import Complainer
+    from django.contrib.auth.hashers import make_password
+
+    Complainer.objects.create(
+        complainerid="BCS2311-001",
+        complainername="Ahmad Complainer",
+        complaineremail="ahmad@example.com",
+        complainerpassword=make_password("password")
+    )
+    print("✅ Complainer created successfully")
+
+
+    3.3 Admin
+    from mains.models import Admin
+    from django.contrib.auth.hashers import make_password
+
+    Admin.objects.create(
+        adminNRIC="010203040506",
+        adminname="Super Admin",
+        adminemail="admin@cims.com",
+        adminpassword=make_password("AdminPass789")
+    )
+    print("✅ Admin created successfully")
