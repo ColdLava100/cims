@@ -371,7 +371,12 @@ button[disabled],
           <button type="submit" class="logout-btn">Logout</button>
         </form>
       </div>
-      <div class="profile-icon">{{ staff_name|first|upper }}</div>
+      
+      <a href="{% url 'user_profile' %}" style="text-decoration: none;">
+        <div class="profile-icon" title="View Profile">
+          {{ staff_name|first|upper }}
+        </div>
+      </a>
     </div>
   </header>
 

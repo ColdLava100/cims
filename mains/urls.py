@@ -51,8 +51,9 @@ urlpatterns = [
     path('cims/admin/supplierreport/', views.supplierrecordreport, name='supplierrecordreport'),
     path('cims/admin/supplierprint/', views.supplierrecordprint, name='supplierrecordprint'),
     #path('cims/admin/manageusers/', views.manage_users, name='manage_users'),
-    path('cims/staff/manageusers/', views.manage_users, name='manage_users'),
-    path('cims/staff/manage_users/detail/<str:role>/<str:user_id>/', views.user_detail, name='user_detail')
+    path('cims/manageusers/', views.manage_users, name='manage_users'),
+    path('cims/manage_users/detail/<str:role>/<str:user_id>/', views.user_detail, name='user_detail'),
+    path('cims/profile/', views.user_profile, name='user_profile'),
 
 
 

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Staff | Manage Users | CIMS</title>
+  <title>{{ role|capfirst }} | Manage Users | CIMS</title>
   {% load static %}
   <link rel="icon" type="image/png" href="{% static 'logo/favicon.png' %}">
   <style>
-    /* ====== Global (Synced with staffdashboard) ====== */
+    /* ====== Global (Synced with Dashboard) ====== */
     body {
       font-family: "Segoe UI", Arial, sans-serif;
       margin: 0;
@@ -17,7 +17,7 @@
       min-height: 100vh;
     }
 
-    /* ====== Header (Synced with staffdashboard) ====== */
+    /* ====== Header (Dynamic) ====== */
     .header {
       background-color: #ffffff;
       display: flex;
@@ -30,11 +30,7 @@
       top: 0;
     }
 
-    .header-left img {
-      width: 120px;
-      height: auto;
-    }
-
+    .header-left img { width: 120px; height: auto; }
     .header-right {
       display: flex;
       align-items: center;
@@ -44,21 +40,9 @@
       flex-shrink: 0;
     }
 
-    .user-info {
-      text-align: right;
-      font-size: 14px;
-      color: #333;
-      min-width: 160px;
-    }
-
-    .user-info p {
-      margin: 0;
-      line-height: 1.2;
-    }
-
-    .user-info form {
-      margin-top: 6px;
-    }
+    .user-info { text-align: right; font-size: 14px; color: #333; min-width: 160px; }
+    .user-info p { margin: 0; line-height: 1.2; }
+    .user-info form { margin-top: 6px; }
 
     .logout-btn {
       background-color: #dc3545;
@@ -82,16 +66,15 @@
       font-weight: bold;
       color: #007bff;
       flex-shrink: 0;
+      transition: transform 0.2s;
     }
+    
+    .profile-icon:hover { transform: scale(1.1); background-color: #007bff; color: white; }
 
     /* ====== Layout ====== */
-    .layout {
-      display: flex;
-      flex: 1;
-      overflow: hidden;
-    }
+    .layout { display: flex; flex: 1; overflow: hidden; }
 
-    /* ====== Sidebar (Synced with staffdashboard) ====== */
+    /* ====== Sidebar (Role-Based Sync) ====== */
     .sidebar {
       background: #0084ff;
       backdrop-filter: blur(10px);
@@ -108,15 +91,8 @@
       box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
     }
 
-    .sidebar.collapsed {
-      width: 60px;
-      padding: 20px 5px;
-      align-items: center;
-    }
-
-    .sidebar form {
-      width: 100%;
-    }
+    .sidebar.collapsed { width: 60px; padding: 20px 5px; align-items: center; }
+    .sidebar form { width: 100%; }
 
     .sidebar button {
       background: none;
@@ -144,18 +120,9 @@
       flex-shrink: 0;
     }
 
-    .sidebar button:hover {
-      background-color: rgba(255, 255, 255, 0.15);
-    }
-
-    .sidebar.collapsed button {
-      justify-content: center;
-      padding: 10px;
-    }
-
-    .sidebar.collapsed button span {
-      display: none;
-    }
+    .sidebar button:hover { background-color: rgba(255, 255, 255, 0.15); }
+    .sidebar.collapsed button { justify-content: center; padding: 10px; }
+    .sidebar.collapsed button span { display: none; }
 
     .hamburger {
       font-size: 20px;
@@ -176,9 +143,7 @@
       transition: margin-left 0.3s ease;
     }
 
-    .sidebar.collapsed ~ .main-content {
-      margin-left: 60px;
-    }
+    .sidebar.collapsed ~ .main-content { margin-left: 60px; }
 
     .card {
       background: #ffffff;
@@ -186,10 +151,10 @@
       border-radius: 14px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
       max-width: 900px;
-      margin: 0 auto 30px auto; /* ✅ Fix: margin auto only for horizontal centering */
+      margin: 0 auto 30px auto;
     }
 
-    /* ====== Form & Table Styles ====== */
+    /* ====== UI Components ====== */
     .form-group { margin-bottom: 15px; }
     .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
     .form-group input, .form-group select {
@@ -208,51 +173,30 @@
       border-radius: 6px;
       cursor: pointer;
       font-weight: bold;
+      transition: 0.2s;
     }
+    .submit-btn:hover { background-color: #218838; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-      background: white;
-    }
-
-    th, td {
-      border: 1px solid #dee2e6;
-      padding: 12px;
-      text-align: left;
-    }
-
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+    th, td { border: 1px solid #dee2e6; padding: 12px; text-align: left; }
     th { background-color: #007bff; color: white; }
 
-    .badge {
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: bold;
-    }
+    .badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; }
     .badge-staff { background: #d4edda; color: #155724; }
     .badge-admin { background: #fff3cd; color: #856404; }
     .badge-complainer { background: #cce5ff; color: #004085; }
 
-  /* Add this inside the <style> tag */
-  .btn-manage {
-    background-color: #007bff;
-    color: white !important;
-    padding: 6px 14px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 500;
-    transition: background-color 0.2s;
-    display: inline-block;
-    border: none;
-  }
-
-  .btn-manage:hover {
-    background-color: #0056b3;
-  }
-
+    .btn-manage {
+      background-color: #007bff;
+      color: white !important;
+      padding: 6px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .btn-manage:hover { background-color: #0056b3; }
   </style>
 </head>
 <body>
@@ -263,14 +207,17 @@
     </div>
     <div class="header-right">
       <div class="user-info">
-        <p><strong>{{ staff_name }}</strong></p>
-        <p>{{ staff_email }}</p>
-        <form action="{% url 'stafflogout' %}" method="POST">
-          {% csrf_token %}
-          <button type="submit" class="logout-btn">Logout</button>
-        </form>
+        <p><strong>{{ display_name }}</strong></p>
+        <p>{{ display_id }}</p>
+        {% if role == 'admin' %}
+          <form action="{% url 'adminlogout' %}" method="POST">{% csrf_token %}<button type="submit" class="logout-btn">Logout</button></form>
+        {% else %}
+          <form action="{% url 'stafflogout' %}" method="POST">{% csrf_token %}<button type="submit" class="logout-btn">Logout</button></form>
+        {% endif %}
       </div>
-      <div class="profile-icon">{{ staff_name|first|upper }}</div>
+      <a href="{% url 'user_profile' %}">
+        <div class="profile-icon">{{ display_name|first|upper }}</div>
+      </a>
     </div>
   </header>
 
@@ -278,42 +225,34 @@
     <nav class="sidebar" id="sidebar">
       <button class="hamburger" onclick="toggleSidebar()">☰</button>
 
-      <form action="{% url 'manageinventoryequipment' %}" method="POST">
-        {% csrf_token %}
-        <button type="submit">
-          <img src="{% static 'images/staff_manageinventory_icon.png' %}" alt="Manage Inventory Equipment">
-          <span>Manage Inventory <br>Equipment</span>
-        </button>
-      </form>      
-
-      <form action="{% url 'viewinventorycomplaint' %}" method="POST">
-        {% csrf_token %}
-        <button type="submit">
-          <img src="{% static 'images/staff_viewinventory_icon.png' %}" alt="View Inventory Complaint">
-          <span>View Inventory <br> Complaint</span>
-        </button>
-      </form> 
-
-      <form action="{% url 'updatecomplaintreport' %}" method="POST">
-        {% csrf_token %}
-        <button type="submit">
-          <img src="{% static 'images/staff_updatecomplaint_icon.png' %}" alt="Update Complaint Report">
-          <span>Update Complaint <br> Report</span>
-        </button>
-      </form> 
-
-      <form action="{% url 'managesupplierdetail' %}" method="POST">
-        {% csrf_token %}
-        <button type="submit">
-          <img src="{% static 'images/staff_supplierdetail_icon.png' %}" alt="Manage Supplier">
-          <span>Manage Supplier <br> Detail</span>
-        </button>
-      </form> 
+      {% if role == 'admin' %}
+        <form action="{% url 'inventoryrecordlist' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/admin_inventorylist_icon.png' %}"><span>Inventory Record List</span></button>
+        </form>      
+        <form action="{% url 'inventorycomplaintlist' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/admin_complainerlist_icon.png' %}"><span>Inventory Complaint List</span></button>
+        </form> 
+        <form action="{% url 'inventorysupplierlist' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/admin_supplierlist_icon.png' %}"><span>Inventory Supplier List</span></button>
+        </form> 
+      {% else %}
+        <form action="{% url 'manageinventoryequipment' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/staff_manageinventory_icon.png' %}"><span>Manage Inventory Equipment</span></button>
+        </form>      
+        <form action="{% url 'viewinventorycomplaint' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/staff_viewinventory_icon.png' %}"><span>View Inventory Complaint</span></button>
+        </form> 
+        <form action="{% url 'updatecomplaintreport' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/staff_updatecomplaint_icon.png' %}"><span>Update Complaint Report</span></button>
+        </form> 
+        <form action="{% url 'managesupplierdetail' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/staff_supplierdetail_icon.png' %}"><span>Manage Supplier Detail</span></button>
+        </form> 
+      {% endif %}
 
       <form action="{% url 'manage_users' %}" method="GET">
         <button type="submit" style="background: rgba(255,255,255,0.2);">
-          <img src="{% static 'images/staff_manageuser_icon.png' %}" alt="Manage Users">
-          <span>Manage Users <br> & Registration</span>
+          <img src="{% static 'images/staff_manageuser_icon.png' %}"><span>Manage Users & Registration</span>
         </button>
       </form>
     </nav>
@@ -335,25 +274,27 @@
 
         <div id="section-list">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
-              <h3 style="margin:0; color:#003366;">System User Directory</h3>
-              
-              <div style="display: flex; gap: 10px; flex-grow: 1; justify-content: flex-end; max-width: 500px;">
-                  <select id="roleFilter" onchange="filterUsers()" 
-                          style="padding: 8px 12px; border-radius: 20px; border: 1px solid #ddd; background-color: white; font-size: 14px; cursor: pointer;">
-                      <option value="all">All Roles</option>
-                      <option value="staff">Staff Only</option>
-                      <option value="admin">Admins Only</option>
-                      <option value="complainer">Complainers Only</option>
-                  </select>
+            <h3 style="margin:0; color:#003366;">System User Directory</h3>
+            
+            <div style="display: flex; gap: 10px; flex-grow: 1; justify-content: flex-end; max-width: 500px;">
+              <select id="roleFilter" onchange="filterUsers()" 
+                      style="padding: 8px 12px; border-radius: 20px; border: 1px solid #ddd; background-color: white; font-size: 14px; cursor: pointer;">
+                <option value="all">All Roles</option>
+                <option value="staff">Staff Only</option>
+                <option value="admin">Admins Only</option>
+                <option value="complainer">Complainers Only</option>
+              </select>
 
-                  <div style="position: relative; width: 100%; max-width: 250px;">
-                      <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%);">🔍</span>
-                      <input type="text" id="userSearch" onkeyup="filterUsers()" placeholder="Search name or ID..." 
-                            style="width: 100%; padding: 10px 10px 10px 35px; border-radius: 20px; border: 1px solid #ddd; box-sizing: border-box;">
-                  </div>
+              <div style="position: relative; width: 100%; max-width: 250px;">
+                <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%);">🔍</span>
+                <input type="text" id="userSearch" onkeyup="filterUsers()" placeholder="Search name or ID..." 
+                       style="width: 100%; padding: 10px 10px 10px 35px; border-radius: 20px; border: 1px solid #ddd; box-sizing: border-box;">
               </div>
+            </div>
           </div>
-          <div style="overflow-x: auto;"> <table id="userTable">
+
+          <div style="overflow-x: auto;"> 
+            <table id="userTable">
               <thead>
                 <tr>
                   <th>Name</th>
@@ -362,40 +303,40 @@
                   <th style="text-align: center;">Manage</th>
                 </tr>
               </thead>
-                <tbody>
-                  {% for s in all_staff %}
-                  <tr class="user-row">
-                    <td><strong>{{ s.staffname }}</strong></td>
-                    <td>{{ s.staffemail }}</td>
-                    <td><span class="badge badge-staff">STAFF</span></td>
-                    <td style="text-align: center;">
-                      <a href="{% url 'user_detail' 'staff' s.staffemail %}" class="btn-manage">Manage</a>
-                    </td>
-                  </tr>
-                  {% endfor %}
+              <tbody>
+                {% for s in all_staff %}
+                <tr class="user-row">
+                  <td><strong>{{ s.staffname }}</strong></td>
+                  <td>{{ s.staffemail }}</td>
+                  <td><span class="badge badge-staff">STAFF</span></td>
+                  <td style="text-align: center;">
+                    <a href="{% url 'user_detail' 'staff' s.staffemail %}" class="btn-manage">Manage</a>
+                  </td>
+                </tr>
+                {% endfor %}
 
-                  {% for a in all_admins %}
-                  <tr class="user-row">
-                    <td><strong>{{ a.adminname }}</strong></td>
-                    <td>{{ a.adminNRIC }}</td>
-                    <td><span class="badge badge-admin">ADMIN</span></td>
-                    <td style="text-align: center;">
-                      <a href="{% url 'user_detail' 'admin' a.adminNRIC %}" class="btn-manage">Manage</a>
-                    </td>
-                  </tr>
-                  {% endfor %}
+                {% for a in all_admins %}
+                <tr class="user-row">
+                  <td><strong>{{ a.adminname }}</strong></td>
+                  <td>{{ a.adminNRIC }}</td>
+                  <td><span class="badge badge-admin">ADMIN</span></td>
+                  <td style="text-align: center;">
+                    <a href="{% url 'user_detail' 'admin' a.adminNRIC %}" class="btn-manage">Manage</a>
+                  </td>
+                </tr>
+                {% endfor %}
 
-                  {% for c in all_complainers %}
-                  <tr class="user-row">
-                    <td><strong>{{ c.complainername }}</strong></td>
-                    <td>{{ c.complainerid }}</td>
-                    <td><span class="badge badge-complainer">COMPLAINER</span></td>
-                    <td style="text-align: center;">
-                      <a href="{% url 'user_detail' 'complainer' c.complainerid %}" class="btn-manage">Manage</a>
-                    </td>
-                  </tr>
-                  {% endfor %}
-                </tbody>
+                {% for c in all_complainers %}
+                <tr class="user-row">
+                  <td><strong>{{ c.complainername }}</strong></td>
+                  <td>{{ c.complainerid }}</td>
+                  <td><span class="badge badge-complainer">COMPLAINER</span></td>
+                  <td style="text-align: center;">
+                    <a href="{% url 'user_detail' 'complainer' c.complainerid %}" class="btn-manage">Manage</a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
             </table>
           </div>
         </div>
@@ -409,6 +350,8 @@
               <select name="role" id="roleSelect" onchange="toggleExtraFields()">
                 <option value="complainer">Complainer</option>
                 <option value="staff">Staff Member</option>
+                {% if role == 'admin' %}
+                  <option value="admin">Administrator</option> {% endif %}
               </select>
             </div>
             <div class="form-group" id="compIdGroup">
@@ -475,28 +418,20 @@
     }
 
     function filterUsers() {
-        const searchFilter = document.getElementById('userSearch').value.toLowerCase();
-        const roleFilter = document.getElementById('roleFilter').value.toLowerCase();
-        const rows = document.querySelectorAll('.user-row');
+      const searchFilter = document.getElementById('userSearch').value.toLowerCase();
+      const roleFilter = document.getElementById('roleFilter').value.toLowerCase();
+      const rows = document.querySelectorAll('.user-row');
 
-        rows.forEach(row => {
-            // Get the text content and the role badge text
-            const rowText = row.innerText.toLowerCase();
-            const rowRole = row.querySelector('.badge').innerText.toLowerCase();
+      rows.forEach(row => {
+        const rowText = row.innerText.toLowerCase();
+        const badge = row.querySelector('.badge');
+        const rowRole = badge ? badge.innerText.toLowerCase() : "";
 
-            // Check if row matches search text
-            const matchesSearch = rowText.includes(searchFilter);
-            
-            // Check if row matches selected role
-            const matchesRole = (roleFilter === 'all' || rowRole === roleFilter);
+        const matchesSearch = rowText.includes(searchFilter);
+        const matchesRole = (roleFilter === 'all' || rowRole === roleFilter);
 
-            // Only show if BOTH conditions are true
-            if (matchesSearch && matchesRole) {
-                row.style.display = "";
-            } else {
-                row.style.display = "none";
-            }
-        });
+        row.style.display = (matchesSearch && matchesRole) ? "" : "none";
+      });
     }
 
     document.addEventListener('DOMContentLoaded', () => {

@@ -1196,64 +1196,75 @@ def trackcomplaintstatus(request):
 #Newly added function
 
 def manage_users(request):
-    # Security: Ensure only a logged-in Staff can access this
-    if 'staff_email' not in request.session:
-        messages.warning(request, "⚠️ Unauthorized access. Please log in as staff.")
-        return redirect('staff')
-
-    staff_name = request.session.get('staff_name')
+    # Check if user is either Staff OR Admin
     staff_email = request.session.get('staff_email')
+    admin_nric = request.session.get('admin_nric')
+
+    if not staff_email and not admin_nric:
+        messages.warning(request, "⚠️ Unauthorized access. Please log in.")
+        return redirect('stafflogin') # Adjust to your login route
+
+    # Identify the current user's role and display info
+    if admin_nric:
+        role = 'admin'
+        display_name = request.session.get('admin_name')
+        display_id = admin_nric
+    else:
+        role = 'staff'
+        display_name = request.session.get('staff_name')
+        display_id = staff_email
 
     if request.method == "POST":
-        role = request.POST.get("role")
+        target_role = request.POST.get("role")
         name = request.POST.get("name")
         email = request.POST.get("email")
         password = request.POST.get("password")
         
-        # Logic for adding Complainers
-        if role == "complainer":
+        # 2.2.1 Handle Admin creation (Only Admins can create Admins)
+        if target_role == "admin":
+            if role != 'admin':
+                messages.error(request, "❌ Staff are not authorized to create Admin accounts.")
+            else:
+                nric = request.POST.get("NRIC")
+                if Admin.objects.filter(adminNRIC=nric).exists():
+                    messages.error(request, "⚠️ Admin NRIC already exists.")
+                else:
+                    Admin.objects.create(
+                        adminNRIC=nric, adminname=name,
+                        adminemail=email, adminpassword=make_password(password)
+                    )
+                    messages.success(request, f"✅ Admin {name} added successfully!")
+
+        # 2.1.1 Handle Staff creation
+        elif target_role == "staff":
+            if Staff.objects.filter(staffemail=email).exists():
+                messages.error(request, "⚠️ Staff email already exists.")
+            else:
+                Staff.objects.create(
+                    staffemail=email, staffname=name,
+                    staffpassword=make_password(password)
+                )
+                messages.success(request, f"✅ Staff {name} added successfully!")
+
+        # 2.1.1 Handle Complainer creation
+        elif target_role == "complainer":
             comp_id = request.POST.get("ComplainerID")
             if Complainer.objects.filter(complainerid=comp_id).exists():
                 messages.error(request, "⚠️ Complainer ID already exists.")
             else:
                 Complainer.objects.create(
-                    complainerid=comp_id,
-                    complainername=name,
-                    complaineremail=email,
-                    complainerpassword=make_password(password)
+                    complainerid=comp_id, complainername=name,
+                    complaineremail=email, complainerpassword=make_password(password)
                 )
                 messages.success(request, f"✅ Complainer {name} added successfully!")
 
-        # Logic for adding Staff
-        elif role == "staff":
-            if Staff.objects.filter(staffemail=email).exists():
-                messages.error(request, "⚠️ Staff email already exists.")
-            else:
-                Staff.objects.create(
-                    staffemail=email,
-                    staffname=name,
-                    staffpassword=make_password(password)
-                )
-                messages.success(request, f"✅ Staff {name} added successfully!")
-
-        # Logic for adding Admin
-        elif role == "admin":
-            nric = request.POST.get("NRIC")
-            if Admin.objects.filter(adminNRIC=nric).exists():
-                messages.error(request, "⚠️ Admin NRIC already exists.")
-            else:
-                Admin.objects.create(
-                    adminNRIC=nric,
-                    adminname=name,
-                    adminemail=email,
-                    adminpassword=make_password(password)
-                )
-                messages.success(request, f"✅ Admin {name} added successfully!")
-
-    # Fetch data for the lists
     context = {
-        'staff_name': staff_name,
-        'staff_email': staff_email,
+        'role': role,
+        'display_name': display_name,
+        'display_id': display_id,
+        # Keep original context keys for template compatibility
+        'staff_name': display_name, 
+        'staff_email': display_id,
         'all_staff': Staff.objects.all(),
         'all_admins': Admin.objects.all(),
         'all_complainers': Complainer.objects.all(),
@@ -1261,13 +1272,16 @@ def manage_users(request):
     return render(request, 's1manageusers.html', context)
 
 def user_detail(request, role, user_id):
-    # Check if the user is a staff member before allowing access
-    if not request.session.get('staff_email'):
+    # 1. Access Control: Allow both Staff and Admin sessions
+    current_staff = request.session.get('staff_email')
+    current_admin = request.session.get('admin_nric')
+
+    if not current_staff and not current_admin:
+        messages.error(request, "Please login to access this page.")
         return redirect('stafflogin')
 
+    # 2. Pull target user data
     user_data = None
-    
-    # 3.1.1 Pull data from user account
     if role == 'staff':
         user_data = get_object_or_404(Staff, staffemail=user_id)
         display_id = user_data.staffemail
@@ -1281,9 +1295,14 @@ def user_detail(request, role, user_id):
         display_id = user_data.complainerid
         display_name = user_data.complainername
 
-    # Handle POST actions (Reset or Delete)
+    # 3. Handle POST actions with Permission Checks
     if request.method == 'POST':
-        # 3.1 Password Reset Logic
+        # Permission Check: ONLY Admins can modify/delete other Admin accounts
+        if role == 'admin' and not current_admin:
+            messages.error(request, "❌ Unauthorized: Only Administrators can manage Admin accounts.")
+            return redirect('manage_users')
+
+        # Password Reset Logic
         if 'reset_password' in request.POST:
             default_pwd = make_password("password")
             if role == 'staff':
@@ -1294,20 +1313,85 @@ def user_detail(request, role, user_id):
                 user_data.complainerpassword = default_pwd
             
             user_data.save()
-            messages.success(request, f"Password for {display_name} reset to 'password'.")
+            messages.success(request, f"✅ Password for {display_name} reset to 'password'.")
             return redirect('manage_users')
 
-        # 2.1.1 & 2.2.1 Delete Account Logic (CRUD)
+        # Delete Account Logic (CRUD)
         elif 'delete_user' in request.POST:
             user_data.delete()
-            messages.warning(request, f"Account for {display_name} has been permanently deleted.")
+            messages.warning(request, f"⚠️ Account for {display_name} has been permanently deleted.")
             return redirect('manage_users')
 
+    # Determine display info for the header
+    context_role = 'admin' if current_admin else 'staff'
+    context_name = request.session.get('admin_name') if current_admin else request.session.get('staff_name')
+    context_id = current_admin if current_admin else current_staff
+
     return render(request, 'staff/subfunction/s1subuserdetail.html', {
-        'role': role,
+        'role': role, # target user role
         'user_data': user_data,
         'display_id': display_id,
         'display_name': display_name,
-        'staff_name': request.session.get('staff_name'),
-        'staff_email': request.session.get('staff_email'),
+        'current_user_role': context_role, # logged in user role
+        'staff_name': context_name,
+        'staff_email': context_id,
+    })
+
+
+
+def user_profile(request):
+    # Identify user role from session
+    role = None
+    user_obj = None
+    
+    if request.session.get('staff_email'):
+        role = 'staff'
+        user_obj = Staff.objects.get(staffemail=request.session['staff_email'])
+        display_name = user_obj.staffname
+        display_id = user_obj.staffemail
+    elif request.session.get('admin_nric'):
+        role = 'admin'
+        user_obj = Admin.objects.get(adminNRIC=request.session['admin_nric'])
+        display_name = user_obj.adminname
+        display_id = user_obj.adminNRIC
+    elif request.session.get('complainer_id'):
+        role = 'complainer'
+        user_obj = Complainer.objects.get(complainerid=request.session['complainer_id'])
+        display_name = user_obj.complainername
+        display_id = user_obj.complainerid
+    else:
+        messages.error(request, "Please login to view your profile.")
+        return redirect('stafflogin') # Default fallback
+
+    # Handle Password Change
+    if request.method == "POST":
+        current_pwd = request.POST.get('current_password')
+        new_pwd = request.POST.get('new_password')
+        confirm_pwd = request.POST.get('confirm_password')
+
+        # Get existing hashed password based on role
+        stored_pwd = ""
+        if role == 'staff': stored_pwd = user_obj.staffpassword
+        elif role == 'admin': stored_pwd = user_obj.adminpassword
+        elif role == 'complainer': stored_pwd = user_obj.complainerpassword
+
+        # Validation logic
+        if not check_password(current_pwd, stored_pwd):
+            messages.error(request, "Current password is incorrect.")
+        elif new_pwd != confirm_pwd:
+            messages.error(request, "New passwords do not match.")
+        else:
+            # Hash and Save
+            hashed_new = make_password(new_pwd)
+            if role == 'staff': user_obj.staffpassword = hashed_new
+            elif role == 'admin': user_obj.adminpassword = hashed_new
+            elif role == 'complainer': user_obj.complainerpassword = hashed_new
+            
+            user_obj.save()
+            messages.success(request, "Password updated successfully!")
+
+    return render(request, 'user_profile.html', {
+        'role': role,
+        'display_name': display_name,
+        'display_id': display_id,
     })

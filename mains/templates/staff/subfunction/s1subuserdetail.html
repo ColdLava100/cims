@@ -17,7 +17,7 @@
       min-height: 100vh;
     }
 
-    /* ====== Header (Synced) ====== */
+    /* ====== Header (Synced & Dynamic) ====== */
     .header {
       background-color: #ffffff;
       display: flex;
@@ -66,12 +66,14 @@
       font-weight: bold;
       color: #007bff;
       flex-shrink: 0;
+      transition: transform 0.2s;
     }
+    .profile-icon:hover { transform: scale(1.1); background-color: #007bff; color: white; }
 
     /* ====== Layout ====== */
     .layout { display: flex; flex: 1; overflow: hidden; }
 
-    /* ====== Sidebar (Synced) ====== */
+    /* ====== Sidebar (Synced & Dynamic) ====== */
     .sidebar {
       background: #0084ff;
       backdrop-filter: blur(10px);
@@ -180,12 +182,19 @@
       <div class="user-info">
         <p><strong>{{ staff_name }}</strong></p>
         <p>{{ staff_email }}</p>
-        <form action="{% url 'stafflogout' %}" method="POST">
-          {% csrf_token %}
-          <button type="submit" class="logout-btn">Logout</button>
-        </form>
+        
+        {% if current_user_role == 'admin' %}
+          <form action="{% url 'adminlogout' %}" method="POST">{% csrf_token %}<button type="submit" class="logout-btn">Logout</button></form>
+        {% else %}
+          <form action="{% url 'stafflogout' %}" method="POST">{% csrf_token %}<button type="submit" class="logout-btn">Logout</button></form>
+        {% endif %}
       </div>
-      <div class="profile-icon">{{ staff_name|first|upper }}</div>
+      
+      <a href="{% url 'user_profile' %}" style="text-decoration: none;">
+        <div class="profile-icon" title="View Profile">
+          {{ staff_name|first|upper }}
+        </div>
+      </a>
     </div>
   </header>
 
@@ -193,37 +202,30 @@
     <nav class="sidebar" id="sidebar">
       <button class="hamburger" onclick="toggleSidebar()">☰</button>
 
-      <form action="{% url 'manageinventoryequipment' %}" method="POST">
-        {% csrf_token %}
-        <button type="submit">
-          <img src="{% static 'images/staff_manageinventory_icon.png' %}" alt="Manage Inventory Equipment">
-          <span>Manage Inventory <br>Equipment</span>
-        </button>
-      </form>      
-
-      <form action="{% url 'viewinventorycomplaint' %}" method="POST">
-        {% csrf_token %}
-        <button type="submit">
-          <img src="{% static 'images/staff_viewinventory_icon.png' %}" alt="View Inventory Complaint">
-          <span>View Inventory <br> Complaint</span>
-        </button>
-      </form> 
-
-      <form action="{% url 'updatecomplaintreport' %}" method="POST">
-        {% csrf_token %}
-        <button type="submit">
-          <img src="{% static 'images/staff_updatecomplaint_icon.png' %}" alt="Update Complaint Report">
-          <span>Update Complaint <br> Report</span>
-        </button>
-      </form> 
-
-      <form action="{% url 'managesupplierdetail' %}" method="POST">
-        {% csrf_token %}
-        <button type="submit">
-          <img src="{% static 'images/staff_supplierdetail_icon.png' %}" alt="Manage Supplier">
-          <span>Manage Supplier <br> Detail</span>
-        </button>
-      </form> 
+      {% if current_user_role == 'admin' %}
+        <form action="{% url 'inventoryrecordlist' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/admin_inventorylist_icon.png' %}"><span>Inventory Record List</span></button>
+        </form>      
+        <form action="{% url 'inventorycomplaintlist' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/admin_complainerlist_icon.png' %}"><span>Inventory Complaint List</span></button>
+        </form> 
+        <form action="{% url 'inventorysupplierlist' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/admin_supplierlist_icon.png' %}"><span>Inventory Supplier List</span></button>
+        </form> 
+      {% else %}
+        <form action="{% url 'manageinventoryequipment' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/staff_manageinventory_icon.png' %}"><span>Manage Inventory Equipment</span></button>
+        </form>      
+        <form action="{% url 'viewinventorycomplaint' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/staff_viewinventory_icon.png' %}"><span>View Inventory Complaint</span></button>
+        </form> 
+        <form action="{% url 'updatecomplaintreport' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/staff_updatecomplaint_icon.png' %}"><span>Update Complaint Report</span></button>
+        </form> 
+        <form action="{% url 'managesupplierdetail' %}" method="POST">{% csrf_token %}
+          <button type="submit"><img src="{% static 'images/staff_supplierdetail_icon.png' %}"><span>Manage Supplier Detail</span></button>
+        </form> 
+      {% endif %}
 
       <form action="{% url 'manage_users' %}" method="GET">
         <button type="submit" style="background: rgba(255,255,255,0.2);">

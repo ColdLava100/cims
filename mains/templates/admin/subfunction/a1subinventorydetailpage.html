@@ -384,7 +384,10 @@ td.status-cell span {
           <button type="submit" class="logout-btn">Logout</button>
         </form>
       </div>
-      <div class="profile-icon">{{ request.session.admin_name|first|upper }}</div>
+      
+      <a href="{% url 'user_profile' %}" style="text-decoration: none;">
+        <div class="profile-icon" title="View Profile">{{ request.session.admin_name|first|upper }}</div>
+      </a>
     </div>
   </header>
 
@@ -417,6 +420,14 @@ td.status-cell span {
           <span>Inventory Supplier <br> List</span>
         </button>
       </form> 
+
+      <form action="{% url 'manage_users' %}" method="GET">
+        {% csrf_token %}
+        <button type="submit">
+            <img src="{% static 'images/staff_manageuser_icon.png' %}" alt="Manage Users">
+            <span>Manage Users <br> & Registration</span>
+        </button>
+      </form>
 
     </nav>
 
