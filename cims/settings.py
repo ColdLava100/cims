@@ -75,14 +75,15 @@ WSGI_APPLICATION = 'cims.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
+# settings.py
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'postgres',
         'USER': 'postgres',
-        'PASSWORD': 'postgres',
-        'HOST': '127.0.0.1',
-        'PORT': '54322',
+        'PASSWORD': 'aminstronk0105!',
+        'HOST': 'db.mkazclemjfffahwutnov.supabase.co',
+        'PORT': '5432',
     }
 }
 
