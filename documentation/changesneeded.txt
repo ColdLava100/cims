@@ -1,0 +1,21 @@
+This is a list of changes that is required to make the User Interface more seamless along some
+with funcitonality chnges for ease of use.
+
+1. Incosistent Print Button in "Admin Page"
+2. Manage user for Staff and Admin
+    2.1 manage User for staff shall allow Staff to add "Complainer and Staff"
+        2.1.1 All CRUD ability for account management.
+    2.2 Manage user for admin shall allow admin to add "Complainer and Staff and Admin"
+        2.2.1 All CRUD ability for account management.
+
+3. User Profile Page :
+    3.1 User are now registered via staff/admin with default password : "password",
+        hence a user profile with the "change password" option is neeeded for security".
+
+        3.1.1 Pull data from user account to make the user profile more in-tact.
+
+        3.1.2 Make user profile for user : Complainer, Staff, Admin (Dynamic Page).
+
+4. Database Migration from Local Supabase to Live/Cloud Supabase
+    4.1 To allow Fini and Aisy to add dummy relevant data to Database.
+    4.2 To test funcitonality and UI consistency.
