@@ -11,6 +11,12 @@ NEW USER CANNOT BE CREATED DIRECTLY IN SUPABASE (WON'T BE ABLE TO LOGIN)
 3. Now add according to user role. (Insert line by line, tak boleh serentak)
 
     3.1 Complainer 
+
+    ##NEW METHOD
+    python manage.py create_user complainer "BCS2311-050" "Ahmad Student" "student456"
+
+
+    ##Conventional method
     from mains.models import Complainer
     from django.contrib.auth.hashers import make_password
 
@@ -24,6 +30,12 @@ NEW USER CANNOT BE CREATED DIRECTLY IN SUPABASE (WON'T BE ABLE TO LOGIN)
 
 
     3.2 Staff
+
+    ##NEW METHOD
+    python manage.py create_user staff "ali@email.com" "Ali Bin Abu" "password123"
+
+
+    ##Conventional Method
     from mains.models import Complainer
     from django.contrib.auth.hashers import make_password
 
@@ -37,6 +49,12 @@ NEW USER CANNOT BE CREATED DIRECTLY IN SUPABASE (WON'T BE ABLE TO LOGIN)
 
 
     3.3 Admin
+
+    ##NEW METHOD
+    python manage.py create_user admin "010203040506" "Super Admin" "admin789"
+
+    
+    #Conventional Method
     from mains.models import Admin
     from django.contrib.auth.hashers import make_password
 
