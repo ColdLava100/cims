@@ -377,7 +377,13 @@ button[disabled],
             {% if complaint.photo_proof %}
             <tr>
               <th>Photo Proof</th>
-              <td><img src="{{ complaint.photo_proof.url }}" alt="Photo Proof" class="photo-proof"></td>
+              <td>
+                <div style="margin-top: 10px;">
+                  <img src="{{ complaint.photo_proof }}" 
+                       alt="Complaint Proof" 
+                       style="max-width: 150px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                </div>
+              </td>
             </tr>
             {% endif %}
           </tbody>
